@@ -427,6 +427,14 @@ TEST_F(KVMScreenSettingTest, updateScreenSettings4)
 	EXPECT_TRUE(Client.updateScreenSettings(extendedDisplayParameters, 4));
 }
 
+TEST_F(KVMScreenSettingTest, updateScreenSettings5)
+{
+	KVMScreenSettingClient Client(m_port);
+	KVMScreenSettingClient::ExtendedDisplayParameters extendedDisplayParameters;
+
+	EXPECT_FALSE(Client.updateScreenSettings(extendedDisplayParameters, 5));
+}
+
 void printTime(unsigned int time)
 {
 	time_t rawtime(time);
