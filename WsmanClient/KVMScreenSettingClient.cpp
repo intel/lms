@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2023 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -22,6 +22,13 @@ KVMScreenSettingClient::~KVMScreenSettingClient()
 
 bool KVMScreenSettingClient::updateScreenSettings(const ExtendedDisplayParameters &displaySettings, unsigned short numOfDisplays)
 {
+	if (numOfDisplays > MAX_DISPLAY_NUMBER)
+	{
+		WSMAN_ERROR("KVMScreenSettingClient::updateScreenSettings bad numOfDisplays (%u > %u)\n",
+			static_cast<unsigned int>(numOfDisplays), MAX_DISPLAY_NUMBER);
+		return false;
+	}
+
 	try
 	{
 		if (!Init())
