@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2010-2024 Intel Corporation
+ * Copyright (C) 2010-2026 Intel Corporation
  */
 // AMT_COM_Test.cpp : Defines the entry point for the console application.
 //
@@ -396,6 +396,7 @@ TEST_F(AMT_COM_PTHI, UpdateScreenSettings2)
 	ASSERT_NO_THROW_COM(amthi->UpdateScreenSettings2(eExtendedDisplayParameters2, 2));
 	ASSERT_NO_THROW_COM(amthi->UpdateScreenSettings2(eExtendedDisplayParameters3, 3));
 	ASSERT_NO_THROW_COM(amthi->UpdateScreenSettings2(eExtendedDisplayParameters4, 4));
+	ASSERT_THROW_INVALIDARG(amthi->UpdateScreenSettings2(eExtendedDisplayParameters4, 5));
 }
 
 TEST_F(AMT_COM_PTHI, GetRedirectionSessionLinkTechnology)

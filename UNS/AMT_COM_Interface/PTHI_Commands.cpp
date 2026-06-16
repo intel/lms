@@ -1440,6 +1440,12 @@ STDMETHODIMP CPTHI_Commands::UpdateScreenSettings2(EXTENDED_DISPLAY_PARAMETERS e
 {
 	UNS_DEBUG(L"UpdateScreenSettings2\n");
 
+	if (numOfDisplays < 0 || numOfDisplays > MAX_DISPLAY_NUMBER_LATEST)
+	{
+		UNS_ERROR(L"UpdateScreenSettings2 bad numOfDisplays %d\n", static_cast<int>(numOfDisplays));
+		return E_INVALIDARG;
+	}
+
 	try
 	{
 		if (CheckCredentials(UpdateScreenSettings_F) != S_OK)
