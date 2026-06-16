@@ -14,6 +14,8 @@
 #include "WSmanCommands.h"
 #include "WMIHelper.h"
 
+const std::wstring instanceIDPrefix(L"Intel(R) AMT Audit Log Record ");
+
 HRESULT AuditLogRecords_WMI_Provider::Enumerate(
 								IWbemServices* pNamespace,
 								IWbemContext __RPC_FAR *pCtx,
@@ -44,7 +46,7 @@ HRESULT AuditLogRecords_WMI_Provider::Enumerate(
 				CComPtr<IWbemClassObject> obj;
 				BREAKIF(WMIPutMember(pNamespace, &obj, L"AMT_AuditLogRecords"));
 
-				std::wstring instanceID = L"Intel(R) AMT Audit Log Record " + std::to_wstring(i);
+				std::wstring instanceID = instanceIDPrefix + std::to_wstring(i);
 				BREAKIF(WMIPut<1>(obj, L"InstanceID", instanceID));
 				BREAKIF(WMIPut<uint8>(obj, L"AuditLogRecord", records[i]));
 
@@ -69,6 +71,7 @@ HRESULT AuditLogRecords_WMI_Provider::GetAuditLogRecord(
 								IWbemObjectSink __RPC_FAR *pResponseHandler)
 {
 	HRESULT hr = 0;
+	size_t recordIndex = 0;
 	uint32 ReturnValue = 0;
 	EntryExitLog log(__FUNCTION__, ReturnValue, hr);
 
@@ -86,40 +89,9 @@ HRESULT AuditLogRecords_WMI_Provider::GetAuditLogRecord(
 
 		do
 		{
-			// Fetch current records and return the entry resolved from InstanceID parsing.
-			if (it->second.vt != VT_BSTR || it->second.bstrVal == nullptr)
-			{
-				hr = WBEM_E_INVALID_METHOD_PARAMETERS;
+			hr = ParseInstanceID(it->second, instanceIDPrefix, recordIndex);
+			if (hr != WBEM_S_NO_ERROR)
 				break;
-			}
-
-			const std::wstring instanceID(it->second.bstrVal);
-			const std::wstring instanceIDPrefix = L"Intel(R) AMT Audit Log Record ";
-			if (instanceID.compare(0, instanceIDPrefix.size(), instanceIDPrefix) != 0)
-			{
-				hr = WBEM_E_NOT_FOUND;
-				break;
-			}
-
-			size_t parsedLength = 0;
-			size_t recordIndex = 0;
-			try
-			{
-				recordIndex = std::stoul(instanceID.substr(instanceIDPrefix.size()), &parsedLength);
-			}
-			catch (...)
-			{
-				hr = WBEM_E_INVALID_METHOD_PARAMETERS;
-				break;
-			}
-
-			// Verify that stoul consumed the entire suffix.
-			// Trailing non-numeric characters (e.g. " 5abc") would not be caught by the exception alone.
-			if (parsedLength != (instanceID.size() - instanceIDPrefix.size()))
-			{
-				hr = WBEM_E_INVALID_METHOD_PARAMETERS;
-				break;
-			}
 
 			std::vector<BinaryData> records;
 			WSmanCommands wsmc;

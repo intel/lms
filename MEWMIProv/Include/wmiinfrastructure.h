@@ -17,18 +17,15 @@
 #define STATUS_SUCCESS 0
 #define _WIN32_DCOM
 #include    <objbase.h>
-#include    <atlbase.h>
 #include    <atlsafe.h>
 #include    <atlstr.h>
 #include    <atlcom.h>
 #include    <atlcomcli.h>
 #include    <vector>
-#include    <string>
 #include    <comdef.h>
 #include    <comutil.h>
 #include    <wbemcli.h>
 #include    <wbemprov.h>
-#include    <objbase.h>
 #include    <Wmiutils.h>
 #include    <functional>
 #include    <map>
@@ -897,5 +894,7 @@ inline HRESULT GetValue(std::wstring& member, std::wstring& value)
 
 HRESULT GetKeysList(std::map <std::wstring, CComVariant>& keyList, const std::wstring& strClass);
 HRESULT WMIHandleSetStatus(IWbemServices* pNamespace, IWbemObjectSink  __RPC_FAR* pResponseHandler, unsigned long hrInput);
+
+HRESULT ParseInstanceID(const CComVariant& obj, const std::wstring& instanceIDPrefix, size_t &recordIndex);
 
 #endif

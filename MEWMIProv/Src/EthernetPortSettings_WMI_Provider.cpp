@@ -13,6 +13,10 @@
 #include "WSmanCommands.h"
 #include "WMIHelper.h"
 
+
+const std::wstring instanceIDPrefix(L"Intel(r) AMT Ethernet Port Settings ");
+const std::wstring elementName(L"Intel(r) AMT Ethernet Port Settings");
+
 HRESULT EthernetPortSettings_WMI_Provider::Enumerate(
 								IWbemServices* pNamespace,
 								IWbemContext __RPC_FAR *pCtx,
@@ -93,12 +97,9 @@ HRESULT EthernetPortSettings_WMI_Provider::EnumerateEthernetPortSettings(std::ve
 			std::vector<EthernetPortEntry>::iterator entry;
 			entry = ethernetPortList.begin();
 			int i = 1;
-			for (; entry != ethernetPortList.end(); entry++)
+			for (; entry != ethernetPortList.end(); entry++, i++)
 			{
-				std::wstring elementName = L"Intel(r) AMT Ethernet Port Settings";
-				WCHAR str[256];
-				swprintf_s(str, 256, L"Intel(r) AMT Ethernet Port Settings %d",i++);
-				std::wstring instanceID(str);
+				std::wstring instanceID = instanceIDPrefix + std::to_wstring(i);
 				EthernetPortSettings_WMI_Provider setting(*entry, instanceID, elementName);
 				settingsVec.push_back(setting);
 			}
@@ -194,6 +195,7 @@ HRESULT EthernetPortSettings_WMI_Provider::Get_PortSettings(
 									 IWbemObjectSink __RPC_FAR *pResponseHandler)
 {
 	HRESULT hr = 0;
+	size_t recordIndex = 0;
 	uint32 ReturnValue = 0;
 	EntryExitLog log(__FUNCTION__, ReturnValue, hr);
 
@@ -208,9 +210,10 @@ HRESULT EthernetPortSettings_WMI_Provider::Get_PortSettings(
 			hr = WBEM_E_INVALID_METHOD_PARAMETERS;
 			return hr;
 		}
-		std::wstring val = (it->second).bstrVal;
-		const WCHAR* str = val.c_str();
-		unsigned int num = _wtoi(str+wcslen(L"Intel(r) AMT Ethernet Port Settings"));
+
+		hr = ParseInstanceID(it->second, instanceIDPrefix, recordIndex);
+		if (hr != WBEM_S_NO_ERROR)
+			return hr;
 
 		do 
 		{
@@ -223,7 +226,7 @@ HRESULT EthernetPortSettings_WMI_Provider::Get_PortSettings(
 				return hr;
 			}
 			
-			if (num < 1 || num > ethernetPortList.size())
+			if (recordIndex < 1 || recordIndex > ethernetPortList.size())
 			{
 				hr = WBEM_E_PROVIDER_FAILURE;
 				break;
@@ -232,14 +235,12 @@ HRESULT EthernetPortSettings_WMI_Provider::Get_PortSettings(
 			
 			if (ReturnValue == STATUS_SUCCESS)
 			{
-			const EthernetPortEntry &entry = ethernetPortList.at(num-1);
+			const EthernetPortEntry &entry = ethernetPortList.at(recordIndex - 1);
 			CComPtr<IWbemClassObject> obj;
 			RETURNIF(WMIPutMember(pNamespace, &obj, L"AMT_EthernetPortSettings"));
 
-			BREAKIF(WMIPut<1>(obj, L"ElementName", L"Intel(r) AMT Ethernet Port Settings"));
-			WCHAR strEthPort[256];
-			swprintf_s(strEthPort, 256, L"Intel(r) AMT Ethernet Port Settings %d",num);
-			BREAKIF(WMIPut<1>(obj, L"InstanceID", strEthPort));
+			BREAKIF(WMIPut<1>(obj, L"ElementName", elementName));
+			BREAKIF(WMIPut<1>(obj, L"InstanceID", it->second));
 
 			BREAKIF(WMIPut<1>(obj, L"MACAddress", entry.MACAddress));
 			BREAKIF(WMIPut<1>(obj, L"LinkIsUp", entry.LinkIsUp));
