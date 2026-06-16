@@ -267,3 +267,35 @@ HRESULT WMIPut(IWbemClassObject* obj, LPCWSTR name, std::wstring& var)
 
 	return  S_OK;
 }
+
+HRESULT ParseInstanceID(const CComVariant& obj, const std::wstring& instanceIDPrefix, size_t& recordIndex)
+{
+	// Validate and parse an InstanceID of the form: <instanceIDPrefix><numericSuffix>
+	if (obj.vt != VT_BSTR || obj.bstrVal == nullptr)
+	{
+		return WBEM_E_INVALID_METHOD_PARAMETERS;
+	}
+
+	const std::wstring instanceID(obj.bstrVal);
+	if (instanceID.compare(0, instanceIDPrefix.size(), instanceIDPrefix) != 0)
+	{
+		return WBEM_E_NOT_FOUND;
+	}
+
+	try
+	{
+		const std::wstring suffix = instanceID.substr(instanceIDPrefix.size());
+		if (suffix.empty() || suffix.find_first_not_of(L"0123456789") != std::wstring::npos)
+		{
+			return WBEM_E_INVALID_METHOD_PARAMETERS;
+		}
+
+		recordIndex = std::stoul(suffix);
+	}
+	catch (...)
+	{
+		return WBEM_E_INVALID_METHOD_PARAMETERS;
+	}
+
+	return WBEM_S_NO_ERROR;
+}

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2025 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -12,6 +12,8 @@
 #include "pthi_commands.h"
 #include "WMIHelper.h"
 
+const std::wstring instanceIDPrefix(L"Certificate Hash ");
+const std::wstring elementName(L"Intel(r) AMT: Provisioning Certificate Hash");
 
 HRESULT ProvisioningCertificateHash_WMI_Provider::Enumerate(
 								IWbemServices* pNamespace,
@@ -78,12 +80,9 @@ HRESULT ProvisioningCertificateHash_WMI_Provider::EnumerateProvisioningCertifica
 			std::vector<HashEntry>::iterator entry;
 			int i = 1;
 			entry = hashlist.begin();
-			for (; entry != hashlist.end(); entry++)
+			for (; entry != hashlist.end(); entry++, i++)
 			{
-				std::wstring elementName = L"Intel(r) AMT: Provisioning Certificate Hash";
-				WCHAR str[256];
-				swprintf_s(str, 256, L"Certificate Hash %d",i++);
-				std::wstring instanceID(str);
+				std::wstring instanceID = instanceIDPrefix + std::to_wstring(i);
 				ProvisioningCertificateHash_WMI_Provider provisioningCertHash(*entry, instanceID, elementName);
 				enumVec.push_back(provisioningCertHash);
 			} 
@@ -118,6 +117,7 @@ HRESULT ProvisioningCertificateHash_WMI_Provider::Get_Entry(
 									 IWbemContext __RPC_FAR *pCtx,
 									 IWbemObjectSink __RPC_FAR *pResponseHandler)
 {
+	size_t recordIndex = 0;
 	uint32 ReturnValue = 0;
 	HRESULT hr = 0;
 	EntryExitLog log(__FUNCTION__, ReturnValue, hr);
@@ -134,28 +134,27 @@ HRESULT ProvisioningCertificateHash_WMI_Provider::Get_Entry(
 			return hr;
 		}
 
-		std::wstring val = (it->second).bstrVal;
-		const WCHAR* str = val.c_str();
-		unsigned int num = _wtoi(str+wcslen(L"Certificate Hash"));
+		hr = ParseInstanceID(it->second, instanceIDPrefix, recordIndex);
+		if (hr != WBEM_S_NO_ERROR)
+			return hr;
+
 		do 
 		{
 			std::vector<HashEntry> hashlist;
 			PTHI_Commands pthic;
 			ReturnValue = pthic.GetCertificateHash(hashlist);
-			if (num < 1 || num > hashlist.size())
+			if (recordIndex < 1 || recordIndex > hashlist.size())
 			{
 				hr = WBEM_E_PROVIDER_FAILURE;
 				break;
 			}
 			if (STATUS_SUCCESS == ReturnValue)
 			{
-				const HashEntry &entry = hashlist.at(num-1);
+				const HashEntry &entry = hashlist.at(recordIndex - 1);
 				CComPtr<IWbemClassObject> obj;
 				RETURNIF(WMIPutMember(pNamespace, &obj, L"AMT_ProvisioningCertificateHash"));
-				BREAKIF(WMIPut<1>(obj, L"ElementName", L"Intel(r) AMT: Provisioning Certificate Hash"));
-				WCHAR hash[256];
-				swprintf_s(hash, 256, L"Certificate Hash %u",num);
-				BREAKIF(WMIPut<1>(obj, L"InstanceID", hash));
+				BREAKIF(WMIPut<1>(obj, L"ElementName", elementName));
+				BREAKIF(WMIPut<1>(obj, L"InstanceID", it->second));
 				BREAKIF(WMIPut<1>(obj, L"Description", entry.Description));
 				BREAKIF(WMIPut<1>(obj, L"IsDefault", entry.IsDefault));
 				BREAKIF(WMIPut<1>(obj, L"HashType", entry.HashType));
