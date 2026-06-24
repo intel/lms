@@ -466,6 +466,12 @@ TEST_F(AMT_COM_PTHI, SkuMgrQualifiedBrandEntitlements)
 	ASSERT_MAY_THROW_NOTIMPL(amthi->SkuMgrQualifiedBrandEntitlements(&Data));
 }
 
+TEST_F(AMT_COM_PTHI, SkuMgrQualifiedBrandEntitlementString)
+{
+	bstr_t bstrPSR;
+	ASSERT_MAY_THROW_NOTIMPL(amthi->SkuMgrQualifiedBrandEntitlementString(&bstrPSR.GetBSTR()));
+}
+
 /* ------------------------- AMT_COM_AT_Device ----------------------- */
 class AMT_COM_AT_Device : public ::testing::Test {
 protected:

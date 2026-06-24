@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2010-2024 Intel Corporation
+ * Copyright (C) 2010-2026 Intel Corporation
  */
 #include "RegistryStorage.h"
 #include "DataStorageGenerator.h"
@@ -85,6 +85,7 @@ std::shared_ptr<RegEntryMap> generateRegMap()
 	regMap->at(GetUPIDFeatureState_F) = RegEntry(AMT_REG_ENTRY_UNS_PREFIX_CREDENTIALS, LMS_REG_TEXT("GetUPIDFeatureState"));
 	regMap->at(SetUPIDFeatureState_F) = RegEntry(AMT_REG_ENTRY_UNS_PREFIX_CREDENTIALS, LMS_REG_TEXT("SetUPIDFeatureState"));
 	regMap->at(SkuMgrQualifiedBrandEntitlements_F) = RegEntry(AMT_REG_ENTRY_UNS_PREFIX_CREDENTIALS, LMS_REG_TEXT("SkuMgrQualifiedBrandEntitlements"));
+	regMap->at(SkuMgrQualifiedBrandEntitlementString_F) = RegEntry(AMT_REG_ENTRY_UNS_PREFIX_CREDENTIALS, LMS_REG_TEXT("SkuMgrQualifiedBrandEntitlementString"));
 	regMap->at(WlanProfileNames) = RegEntry(LMS_REG, LMS_REG_TEXT("WlanProfileNames"));
 	regMap->at(FWCIRAWorkaround) = RegEntry(LMS_REG, LMS_REG_TEXT("FWCIRAWorkaround"));
 	//When adding to this regMap - add to the same place you added to the DataStorageGenerator.h!!!!

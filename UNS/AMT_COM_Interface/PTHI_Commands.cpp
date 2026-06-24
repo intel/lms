@@ -1647,3 +1647,33 @@ STDMETHODIMP CPTHI_Commands::SkuMgrQualifiedBrandEntitlements(UINT* Data)
 		return E_FAIL;
 	}
 }
+
+STDMETHODIMP CPTHI_Commands::SkuMgrQualifiedBrandEntitlementString(BSTR* pBrand)
+{
+	if (pBrand == nullptr)
+		return E_POINTER;
+
+	UNS_DEBUG(L"SkuMgrQualifiedBrandEntitlementString\n");
+
+	try
+	{
+		if (CheckCredentials(SkuMgrQualifiedBrandEntitlementString_F) != S_OK)
+			return E_ACCESSDENIED;
+
+		Intel::LMS::PTHI_Commands_BE be(GetGmsPortForwardingPort());
+		std::string brand;
+		Intel::LMS::LMS_ERROR err = be.SkuMgrQualifiedBrandEntitlementString(brand);
+		if (err != Intel::LMS::LMS_ERROR::OK)
+			return LMSError2HRESULT(err);
+
+		if (!CreateBSTR(brand, pBrand))
+			return E_FAIL;
+
+		return S_OK;
+	}
+	catch (const std::exception &e)
+	{
+		UNS_ERROR(L"SkuMgrQualifiedBrandEntitlementString failed %C\n", e.what());
+		return E_FAIL;
+	}
+}
