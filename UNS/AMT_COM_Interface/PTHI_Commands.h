@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2023 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -119,6 +119,7 @@ public:
 	STDMETHOD(GetUPIDFeatureState)(VARIANT_BOOL* pState);
 	STDMETHOD(SetUPIDFeatureState)(VARIANT_BOOL State);
 	STDMETHOD(SkuMgrQualifiedBrandEntitlements)(UINT* Data);
+	STDMETHOD(SkuMgrQualifiedBrandEntitlementString)(BSTR* pBrand);
 };
 
 OBJECT_ENTRY_AUTO(__uuidof(PTHI_Commands), CPTHI_Commands)

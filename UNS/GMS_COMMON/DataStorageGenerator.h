@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2024 Intel Corporation
+ * Copyright (C) 2009-20246 Intel Corporation
  */
 /*++
 
@@ -92,6 +92,7 @@ enum DATA_NAME : unsigned int
 	GetUPIDFeatureState_F,
 	SetUPIDFeatureState_F,
 	SkuMgrQualifiedBrandEntitlements_F,
+	SkuMgrQualifiedBrandEntitlementString_F,
 	WlanProfileNames,
 	FWCIRAWorkaround,
 

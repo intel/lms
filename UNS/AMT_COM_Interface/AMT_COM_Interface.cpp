@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2025 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -125,6 +125,8 @@ HRESULT AddRegKeys()
 	if (false == ds.SetDataValue(SetUPIDFeatureState_F, L"Administrators", true))
 		return 1;
 	if (false == ds.SetDataValue(SkuMgrQualifiedBrandEntitlements_F, L"", true))
+		return 1;
+	if (false == ds.SetDataValue(SkuMgrQualifiedBrandEntitlementString_F, L"", true))
 		return 1;
 	if (false == ds.SetDataValue(WlanProfileNames, L"", true))
 		return 1;
