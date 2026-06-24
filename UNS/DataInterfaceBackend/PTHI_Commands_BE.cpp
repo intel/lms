@@ -33,6 +33,7 @@
 #include "GetCodeVersionCommand.h"
 #include "GetCurrentPowerPolicyCommand.h"
 #include "GetLanInterfaceSettingsCommand.h"
+#include "GetPBIInformationCommand.h"
 #include "GetProvisioningStateCommand.h"
 #include "GetRedirectionSessionsStateCommand.h"
 #include "GetAMTStateCommand.h"
@@ -1195,6 +1196,27 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 				return LMS_ERROR::OK;
 			}
 			CATCH_MCHIErrorExceptionAllReturn(L"SkuMgrQualifiedBrandEntitlements")
+		}
+
+		LMS_ERROR PTHI_Commands_BE::SkuMgrQualifiedBrandEntitlementString(std::string& brand)
+		{
+			try
+			{
+				Intel::MEI_Client::MKHI_Client::GetPBIInformationCommand getPBIInfo;
+				Intel::MEI_Client::MKHI_Client::GET_PBI_INFORMATION_RESPONSE response = getPBIInfo.getResponse();
+
+				brand = response.Qualified_PBI_String;
+				return LMS_ERROR::OK;
+			}
+			catch (Intel::MEI_Client::MKHI_Client::MKHIErrorException& e)
+			{
+				UNS_DEBUG(L"GetPBIInformationCommand failed %C\n", e.what());
+				if (e.getErr() == Intel::MEI_Client::MKHI_Client::MKHI_STATUS_INVALID_COMMAND)
+					return LMS_ERROR::NOT_SUPPORTED_BY_FW;
+			}
+			CATCH_MEIClientException(L"GetPBIInformationCommand")
+			CATCH_exception(L"GetPBIInformationCommand")
+			return LMS_ERROR::FAIL;
 		}
 	}
 }
