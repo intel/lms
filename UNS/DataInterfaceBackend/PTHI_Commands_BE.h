@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2024 Intel Corporation
+ * Copyright (C) 2009-20246 Intel Corporation
  */
 /*++
 
@@ -69,6 +69,7 @@ namespace Intel {
 			LMS_ERROR GetUPIDFeatureState(bool& state);
 			LMS_ERROR SetUPIDFeatureState(bool state);
 			LMS_ERROR SkuMgrQualifiedBrandEntitlements(unsigned int& data);
+			LMS_ERROR SkuMgrQualifiedBrandEntitlementString(std::string& brand);
 		};
 	}
 }
