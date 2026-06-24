@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2013-2025 Intel Corporation
+ * Copyright (C) 2013-2026 Intel Corporation
  */
 // AMTHITestProject.cpp : main project file.
 
@@ -24,6 +24,7 @@
 #include "GetLanInterfaceSettingsCommand.h"
 #include "GetLastHostResetReasonCommand.h"
 #include "GetLocalSystemAccountCommand.h"
+#include "GetPBIInformationCommand.h"
 #include "GetProvisioningStateCommand.h"
 #include "GetRedirectionSessionsStateCommand.h"
 #include "GetRedirectionStateCommand.h"
@@ -526,6 +527,24 @@ TEST(MKHI, testGetFWUpdateStateCommand)
 	FW_UPDATE_STATE MKHIres = getPT.getResponse();
 	EXPECT_LE((uint32_t)FW_UPDATE_DISABLED, MKHIres.Data);
 	EXPECT_GE((uint32_t)FW_UPDATE_PASSWORD_PROTECTED, MKHIres.Data);
+}
+
+TEST(MKHI, testGetPBIInformationCommand)
+{
+	try
+	{
+		GetPBIInformationCommand getPBIInfo;
+		GET_PBI_INFORMATION_RESPONSE info = getPBIInfo.getResponse();
+		EXPECT_LT(0, info.Qualified_PBI_String.length());
+		EXPECT_GE(GET_PBI_INFORMATION_RESPONSE::PBI_STRING_SIZE, info.Qualified_PBI_String.length());
+		EXPECT_EQ(0, info.Reserved[0]);
+		std::cout << "Qualified_PBI_String <" << info.Qualified_PBI_String << ">" << std::endl;
+	}
+	catch (const Intel::MEI_Client::MKHI_Client::MKHIErrorException& ex)
+	{
+		if (ex.getErr() != MKHI_STATUS_INVALID_COMMAND)
+			throw;
+	}
 }
 
 TEST(MCHI, testReadFileExCommand)

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2013-2023 Intel Corporation
+ * Copyright (C) 2013-2026 Intel Corporation
  */
 #ifndef __PARSER_H__
 #define __PARSER_H__
@@ -57,7 +57,35 @@ void parseArray (T *arr, int size, std::vector<uint8_t>::const_iterator& itr, co
 	std::copy(itr, itr + sizeof(T)*size, p);
 	itr+=sizeof(T)*size;
 }
+/*
+parses simple null-terminated string from buffer to std::basic_string and validates that the buffer size is OK
+[ simple data = with fixed length ]
+parameters : str - the string to which we want to parse the data
+			 size - string size in characters (elements of T)
+			 itr - iterator to the place in the buffer where the data is
+			 end - an iterator that points after the end of the vector
+increments the iterator to the place after the data
+*/
+template <class T>
+void parseString(std::basic_string<T>& str, int size, std::vector<uint8_t>::const_iterator& itr, const std::vector<uint8_t>::const_iterator end)
+{
+	//check that buffer is large enough
+	if (size_t(end - itr) < sizeof(T) * size)
+	{
+		throw MEIClientException("Error: Buffer size is too small!");
+	}
+	str.resize(size);
+	uint8_t* p = (uint8_t*)str.data();
+	std::copy(itr, itr + sizeof(T) * size, p);
 
+	auto null_pos = str.find(T('\0'));
+	if (null_pos == std::basic_string<T>::npos)
+	{
+		throw MEIClientException("Error: Null terminator is not found!");
+	}
+	str.resize(null_pos);
+	itr += sizeof(T) * size;
+}
 /*
 template specialization for T = bool
 */
