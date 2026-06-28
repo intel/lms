@@ -491,7 +491,7 @@ SOCKET Protocol::_createSocket(const addrinfo *caddr, SOCKET_STATUS &status)
 	return s;
 }
 
-vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int port, SOCKET_STATUS &status,bool cond_accept)
+vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int port, SOCKET_STATUS &status)
 {
 	status = SOCKET_STATUS::NOT_CREATED;
 	vector<SOCKET> vs;
@@ -535,17 +535,14 @@ vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int p
 			break;
 		}
 #ifdef WIN32
-		if (cond_accept)
+		int optval = 1;
+		if (setsockopt(s, SOL_SOCKET, SO_CONDITIONAL_ACCEPT, (char *)&optval, sizeof(optval)) == SOCKET_ERROR)
 		{
-			int optval = 1;
-			if (setsockopt(s, SOL_SOCKET, SO_CONDITIONAL_ACCEPT, (char *)&optval, sizeof(optval)) == SOCKET_ERROR)
-			{
-				UNS_ERROR(L"Error: Can't bind socket using exclusive address\n");
-				_closeSocket(s);
-				status = SOCKET_STATUS::CONDITIONAL_ACCEPT_ERROR;
-				error = true;
-				break;
-			}
+			UNS_ERROR(L"Error: Can't enable conditional accept on listening socket\n");
+			_closeSocket(s);
+			status = SOCKET_STATUS::CONDITIONAL_ACCEPT_ERROR;
+			error = true;
+			break;
 		}
 #endif // WIN32
 		if (listen(s, 5) == SOCKET_ERROR) {
@@ -1377,7 +1374,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 									SOCKET_STATUS socketStatus;
 
 									serverSockets = _createServerSocket(AF_UNSPEC, tcpForwardRequestMessage->Port,
-										socketStatus,true);
+										socketStatus);
 
 									if ((serverSockets.size() == 0) || (socketStatus != Protocol::SOCKET_STATUS::ACTIVE)) {
 										// Log in Event Log
