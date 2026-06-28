@@ -491,7 +491,8 @@ SOCKET Protocol::_createSocket(const addrinfo *caddr, SOCKET_STATUS &status)
 	return s;
 }
 
-vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int port, SOCKET_STATUS &status)
+vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int port,
+					     bool isLocal, SOCKET_STATUS &status)
 {
 	status = SOCKET_STATUS::NOT_CREATED;
 	vector<SOCKET> vs;
@@ -501,18 +502,20 @@ vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int p
 	hints.ai_family = family;
 	hints.ai_socktype = SOCK_STREAM;
 	hints.ai_protocol = IPPROTO_TCP;
-	hints.ai_flags = AI_NUMERICHOST | AI_PASSIVE;
+	hints.ai_flags = isLocal ? AI_PASSIVE : (AI_NUMERICHOST | AI_PASSIVE);
 #ifndef WIN32
 	hints.ai_flags |= AI_ADDRCONFIG;
 #endif // !WIN32
+	const char *node = isLocal ? "localhost" : NULL;
 
 	std::stringstream ss;
 	ss << port;
 
 	// Resolve the local address and port to be used by the server
-	int e = getaddrinfo(NULL, ss.str().c_str(), &hints, &result);
+	int e = getaddrinfo(node, ss.str().c_str(), &hints, &result);
 	if (e != 0) {
-		freeaddrinfo(result);
+		if (result)
+			freeaddrinfo(result);
 		return vs;
 	}
 
@@ -1377,7 +1380,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 									SOCKET_STATUS socketStatus;
 
 									serverSockets = _createServerSocket(AF_UNSPEC, tcpForwardRequestMessage->Port,
-										socketStatus);
+										local_cb, socketStatus);
 
 									if ((serverSockets.size() == 0) || (socketStatus != Protocol::SOCKET_STATUS::ACTIVE)) {
 										// Log in Event Log
