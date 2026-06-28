@@ -75,7 +75,7 @@ namespace wlanps
 
 		if (!isSupportedEncription(enc, supportedEncription))
 		{
-			UNS_DEBUG(L"[ProfileSync] " __FUNCTIONW__"[%03l]: encription unsupported by LMS-PS %W for Profile %W\n",
+			UNS_DEBUG(L"[ProfileSync] " __FUNCTIONW__"[%03l]: encryption unsupported by LMS-PS %W for Profile %W\n",
 				enc.c_str(), profileData->profile);
 			ret = false;
 			goto cleanup;

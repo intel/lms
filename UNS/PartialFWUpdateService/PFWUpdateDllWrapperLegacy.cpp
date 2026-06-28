@@ -22,9 +22,9 @@ void PFWUpdateDllWrapperLegacy::printPfwuReturnCode(uint32_t status)
 	8727 = Failure to send or receive heci messages to heci client
 	8741 = FW returns incorrect Message Type or wrong image ordering
 	8743 = The tool is running on “an unknown or unsupported platform"
-	8746 = Ivalid image size
-	8747 = Bffer not available
-	8748 = Inavlid parameters sent to Firmware
+	8746 = Invalid image size
+	8747 = Buffer not available
+	8748 = Invalid parameters sent to Firmware
 	8761 = Firmware write file failure
 	8762 = Firmware read file failure
 	8763 = Firmware delete file failure

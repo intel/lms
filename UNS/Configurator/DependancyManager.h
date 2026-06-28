@@ -40,7 +40,7 @@ private:
 
 	std::vector<NamesList> m_mountOrder;
 	bool m_alreadyReadDependencies;
-	//The dummy subservices to not remove although thet are formally dependent of others 
+	//The dummy subservices to not remove although they are formally dependent of others
 	NamesList m_dummeyServicesToRemove;
 };
 

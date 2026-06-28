@@ -141,7 +141,7 @@
     GetLMSVersion:
     @Version: LMS version string
 
-    Retrieves Local Manageability Serice version.
+    Retrieves Local Manageability Service version.
 -->
 <method name="GetLMSVersion">
 <arg name="Version" type="s" direction="out" />
@@ -315,7 +315,7 @@
     GetConfigurationInfo:
     @ControlMode: 0 = NOT_PROVISIONED, 1 = CLIENT, 2 = ADMIN, 3 = RESERVED
     @ProvisioningMethod: 0 = UNKNOWNPROV, 1 = RESERVED1, 2 = UNPROVISIONED, 3 = REMOTE, 4 = REMOTE_TLSPKI, 5 = HOST, 6 = MANUAL, 7 = RESERVED2, 100 = NOTSUPPORTED
-    @CreationTimeStamp: Provison time stamp string
+    @CreationTimeStamp: Provision time stamp string
     @CertHash: Certificate hash string array
 
     Retrieve AMT configuration parameters.

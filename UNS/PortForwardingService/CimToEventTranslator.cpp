@@ -17,7 +17,7 @@
 
 
 // check with actual CIM 
-const ACE_TString SEPERATOR(ACE_TEXT(" - "));
+const ACE_TString SEPARATOR(ACE_TEXT(" - "));
 
 const ACE_TString AGENT_PRSENCE_1(ACE_TEXT("iAMT0002"));	// 0  - The agent has not started
 const ACE_TString AGENT_PRSENCE_2(ACE_TEXT("iAMT0003"));	// 0  - The agent has stopped
@@ -223,13 +223,13 @@ CimToEventTranslator::translate(const std::string &cimMessageID, const std::stri
 	else
 	{
 		//if fail to find we try to append first argument to the event (assuming event in the format of iAMT00## - *) where * is a unique value hold in MessageArguments[0] 
-		ACE_TString sep = SEPERATOR;
+		ACE_TString sep = SEPARATOR;
 		uniqStrID.append(sep.c_str(), sep.length());
 		UNS_DEBUG(L"  CimToEventTranslator: MessageID=%C\n", cimMessageID.c_str() );
 		// We copy only the first arg - the Message IS
 		if (cimMessageArg.size() > 0) {
 
-			//The next line logic - in order to indentify the Event in the map it uses the messageID and the first argument (if exist)
+			//The next line logic - in order to identify the Event in the map it uses the messageID and the first argument (if exist)
 			uniqStrID.append(ACE_TEXT_CHAR_TO_TCHAR(cimMessageArg.c_str()), cimMessageArg.length());
 			UNS_DEBUG(L"  CimToEventTranslator: MessageArgument=%C\n", (cimMessageArg).c_str());
 		}
