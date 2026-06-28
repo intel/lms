@@ -1006,7 +1006,7 @@ int Configurator::UpdateConfiguration(const ChangeConfiguration *conf)
 				}
 
 				// Before adding the PFW_LAST_SERVICE to servicesNames, Make sure it is stopped.
-				// As if it is "running" already, its "start" won't be called and therefor TaskCompleted will not be called.
+				// As if it is "running" already, its "start" won't be called and therefore TaskCompleted will not be called.
 				if (theLoadedServices::instance()->IsLoaded(WAITING_FOR_PFW_LAST_SERVICE))
 				{
 					// brutally killing, not using StopAceService that may fail.

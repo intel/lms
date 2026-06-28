@@ -198,7 +198,7 @@ DWORD ExecuteMofcomp(_In_ std::wstring param)
 
     if (!info.hProcess)
     {
-        DbgPrint(L"Procces handle is Null");
+        DbgPrint(L"Process handle is Null");
         status = STATUS_UNSUCCESSFUL;
         goto end;
     }

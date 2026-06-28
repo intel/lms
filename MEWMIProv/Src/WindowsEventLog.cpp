@@ -145,7 +145,7 @@ void WindowsEventLog::AddEventSource(	const TCHAR * pszLogName,
 		// sets the default max size(512KB) of the event log file
 		_RegistryKey.SetDWORDValue(TEXT("MaxSize"),524288);
 
-		// sets the number of catergories in the message DLL/EXE
+		// sets the number of categories in the message DLL/EXE
 		_RegistryKey.SetDWORDValue(TEXT("CategoryCount"), dwNum);
 
 		// sets the HD path to find the category message DLL/EXE

@@ -603,7 +603,7 @@ public:
 			throw std::out_of_range("major is wrong");
 		}
 		// For ME11 any minor number is acceptable
-		// For ME12 and up minor should be in the same backet of 5
+		// For ME12 and up minor should be in the same bucket of 5
 		if ((it->major > 11) && !in_same_backet(it->minor, target.minor))
 		{
 			throw std::out_of_range("minor is wrong");
@@ -615,7 +615,7 @@ private:
 	bool production;
 
 	bool in_same_backet(uint16_t left, uint16_t right)
-	{ // backet of 5 (0-4, 5-9, etc.)
+	{ // bucket of 5 (0-4, 5-9, etc.)
 		return ((left / 5) == (right / 5));
 	}
 };

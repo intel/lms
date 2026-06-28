@@ -108,7 +108,7 @@ public:
 		bool warningMessageWasShown = false;
 		bool alreadyFailed = false;
 		//Note : "Connection lost" message means "not initialized" state after initialization succeed (init==true),
-		//while "Conntection failed" message means initialization just failed at the beginning
+		//while "Connection failed" message means initialization just failed at the beginning
 
 		//indicates that a connection was lost, warning will be sent after second failure (bug #214560)
 		bool secondTryConnectionLost = false; 
