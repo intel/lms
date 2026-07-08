@@ -1339,6 +1339,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 							{
 								std::lock_guard<std::mutex> l(_portsLock);
 								vector<SOCKET> serverSockets;
+								bool need_recreate = false;
 								PortMap::iterator it = _openPorts.find(tcpForwardRequestMessage->Port);
 								if (it != _openPorts.end()) {
 									if (it->second.size() > 0) {
@@ -1368,12 +1369,26 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 											_lme.TcpForwardReplyFailure();
 											return;
 										}
+
+										// Look for same port with different local status
+										for (it2 = it->second.begin(); it2 != it->second.end(); it2++) {
+											if (((*it2)->GetStatus() != PortForwardRequest::PORT_FORWARD_REQUEST_STATUS::NOT_ACTIVE) &&
+											    local_cb != (*it2)->IsLocal()) {
+												need_recreate = true;
+											}
+										}
 									}
 								}
 								else {
 									PortForwardRequestList portForwardRequestList;
 									_openPorts[tcpForwardRequestMessage->Port] = portForwardRequestList;
 									UNS_TRACE(L"New port %d\n", tcpForwardRequestMessage->Port);
+								}
+
+								if (need_recreate) {
+									_signalSelect(); // wake Select() before closing sockets it may be waiting on
+									for_each(serverSockets.begin(), serverSockets.end(), &Protocol::_closeSocket);
+									serverSockets.clear();
 								}
 
 								if (serverSockets.size() == 0) {
@@ -1396,6 +1411,14 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 										// Send Failure replay to LME
 										_lme.TcpForwardReplyFailure();
 										failure = true;
+									}
+									else {
+										if (need_recreate) {
+											PortForwardRequestList::iterator it2 = it->second.begin();
+											for (; it2 != it->second.end(); it2++) {
+												(*it2)->SetListeningSockets(serverSockets);
+											}
+										}
 									}
 								}
 								if (failure != true)

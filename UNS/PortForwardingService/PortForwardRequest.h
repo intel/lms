@@ -23,7 +23,7 @@ public:
 		LISTENING 
 	};
 
-	PortForwardRequest(const std::string &bindedAddress, int port, const std::vector<SOCKET> &listeningSockets, 
+	PortForwardRequest(const std::string &bindedAddress, int port, const std::vector<SOCKET> &listeningSockets,
 		IsConnectionPermittedCallback cb, bool isLocal) :
 		_bindedAddress(bindedAddress), _port(port), _local(isLocal), _listeningSockets(listeningSockets), _cb(cb),
 		_status(PORT_FORWARD_REQUEST_STATUS::NOT_ACTIVE), _channelCount(0) {}
@@ -31,6 +31,7 @@ public:
 	const std::string GetBindedAddress() const { return _bindedAddress; }
 	unsigned int GetPort() const { return _port;}
 	const std::vector<SOCKET> & GetListeningSockets() const { return _listeningSockets; }
+	void SetListeningSockets(const std::vector<SOCKET>& s) {  _listeningSockets = s; }
 	int IsConnectionPermitted(void *param,SOCKET sock,sockaddr_storage* caller_addr)
 	{ if (_cb != NULL) { return _cb(param,sock,caller_addr);} else return -1; }
 	PORT_FORWARD_REQUEST_STATUS GetStatus() { return _status; }
@@ -45,7 +46,7 @@ private:
 	const std::string _bindedAddress;
 	const unsigned int _port;
 	const bool _local;
-	const std::vector<SOCKET> _listeningSockets;
+	std::vector<SOCKET> _listeningSockets;
 	const IsConnectionPermittedCallback _cb;
 	PORT_FORWARD_REQUEST_STATUS _status;
 	unsigned int _channelCount;
