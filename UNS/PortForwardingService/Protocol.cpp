@@ -186,6 +186,10 @@ bool Protocol::Init(InitParameters & params)
 	}
 
 	res = _checkRemoteSupport();
+	if (!res) {
+		Deinit();
+		return res;
+	}
 
 	return res;
 }
