@@ -1320,14 +1320,17 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 
 							IsConnectionPermittedCallback cb = NULL;
 
+							bool local_cb;
 							//"0.0.0.0" means remote interface also for IPv6
 							if (_isRemoteAPFAddress(tcpForwardRequestMessage->Address)) {
 								UNS_DEBUG(L"--------->FW request to open remote tunnel- %C\n",tcpForwardRequestMessage->Address.c_str());
 								cb = _isRemoteCallback;
+								local_cb = false;
 							}
 							else
 							{
 								cb = _isLocalCallback;
+								local_cb = true;
 							}
 
 							{
@@ -1396,7 +1399,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 								{
 
 									UNS_TRACE(L"Listening at port %d at %C interface.\n", tcpForwardRequestMessage->Port, 
-										(cb == _isLocalCallback)?"local":"remote");
+										local_cb ? "local" : "remote");
 
 									// Log in Event Log
 									if (_failureReported[tcpForwardRequestMessage->Port] == true)
@@ -1408,7 +1411,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 
 									PortForwardRequest *portForwardRequest =
 										new PortForwardRequest(tcpForwardRequestMessage->Address, tcpForwardRequestMessage->Port,
-										serverSockets, cb, (cb == _isLocalCallback));
+										serverSockets, cb, local_cb);
 
 									UNS_TRACE(L"Add forward request to port:  %d\n", tcpForwardRequestMessage->Port);
 									_openPorts[tcpForwardRequestMessage->Port].push_back(portForwardRequest);
@@ -1417,7 +1420,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 									_lme.TcpForwardReplySuccess(tcpForwardRequestMessage->Port);
 
 									portForwardRequest->SetStatus(
-										(cb == _isLocalCallback)?
+										local_cb ?
 										PortForwardRequest::PORT_FORWARD_REQUEST_STATUS::LISTENING :
 										PortForwardRequest::PORT_FORWARD_REQUEST_STATUS::PENDING_REQUEST);
 									_failureReported[tcpForwardRequestMessage->Port] = false;
@@ -1445,8 +1448,8 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 
 							if (!failure) {
 								UNS_TRACE(L"Listening at port %d addr:%C at %C interface.\n", tcpForwardRequestMessage->Port,
-									tcpForwardRequestMessage->Address.c_str(), (cb == _isLocalCallback) ? "local" : "remote");
-								if (cb == _isLocalCallback) {
+									tcpForwardRequestMessage->Address.c_str(), local_cb ? "local" : "remote");
+								if (local_cb) {
 									// Now it only updates for IPv4
 									_updateIPFQDN(tcpForwardRequestMessage->Address);
 
