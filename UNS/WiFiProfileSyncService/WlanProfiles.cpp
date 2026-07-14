@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2018-2025 Intel Corporation
+ * Copyright (C) 2018-2026 Intel Corporation
  */
 #include "global.h"
 #include <sstream>
@@ -85,6 +85,14 @@ namespace wlanps
 		{
 			UNS_DEBUG(L"[ProfileSync] " __FUNCTIONW__"[%03l]: authentication unsupported by LMS-PS %W for Profile %W\n",
 				auth.c_str(), profileData->profile);
+			ret = false;
+			goto cleanup;
+		}
+
+		if (key.length() >= INTEL_KEY_MATERIAL_LEN)
+		{
+			UNS_DEBUG(L"[ProfileSync] " __FUNCTIONW__"[%03l]: keyMaterial length %zu >= %u for Profile %W. Ensure wlan_secure_get_plaintext_key permission is granted.\n",
+				key.length(), INTEL_KEY_MATERIAL_LEN, profileData->profile);
 			ret = false;
 			goto cleanup;
 		}
