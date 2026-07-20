@@ -11,6 +11,7 @@
 #include "KVMScreenSettingClient.h"
 #include "WsmanClientLog.h"
 #include "WsmanClientCatch.h"
+#include <vector>
 
 KVMScreenSettingClient::KVMScreenSettingClient(unsigned int port) : BaseWSManClient(port), m_isInit(false)
 {

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2023 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -14,7 +14,6 @@
 #include "IPS_KVMRedirectionSettingData.h"
 #include "CIM_KVMRedirectionSAP.h"
 #include "BaseWSManClient.h"
-#include <string>
 
 class KVMWSManClient : public BaseWSManClient
 {

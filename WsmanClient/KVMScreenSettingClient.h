@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2023 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -11,11 +11,8 @@
 #ifndef  _KVM_SCREEN_SETTING_CLIENT_H
 #define  _KVM_SCREEN_SETTING_CLIENT_H
 
-#include "IPS_KVMRedirectionSettingData.h"
 #include "IPS_ScreenSettingData.h"
 #include "BaseWSManClient.h"
-#include <string>
-#include <vector>
 
 class KVMScreenSettingClient : public BaseWSManClient
 {
@@ -49,15 +46,6 @@ private:
 	LOCK_BEFORE;
 	Intel::Manageability::Cim::Typed::IPS_ScreenSettingData m_service;
 	UNLOCK_AFTER;
-};
-
-class KVMScreenSettingClientException : public std::exception
-{
-public:
-	KVMScreenSettingClientException(std::string reason) :_reason(reason){}
-	virtual const char* what() const noexcept {return _reason.c_str();}
-private:
-	std::string _reason;
 };
 
 #endif // _KVM_SCREEN_SETTING_CLIENT_H
