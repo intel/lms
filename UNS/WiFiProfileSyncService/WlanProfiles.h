@@ -74,8 +74,8 @@ namespace wlanps {
 	private:
 		WlanProfileNameMapper name_mapper;
 
-		std::wstring xmlRead(const std::wstring &strXML, std::wstring strKey);
-		std::wstring xmlReadWithNamespace(const std::wstring& strXML, std::wstring strKey);
+		std::wstring xmlRead(const std::wstring &strXML, const std::wstring &strKey);
+		std::wstring xmlReadWithNamespace(const std::wstring& strXML, const std::wstring& strKey);
 		bool isLegalProfileName(const std::wstring &profileName);
 		bool isSupportedEncription(const std::wstring &enc, const encriptionSet_t &supportedEnc);
 		bool isSupportedAuthentication(const std::wstring &auth, const authenticationSet_t &supportedAuth);

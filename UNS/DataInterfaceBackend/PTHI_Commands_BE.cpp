@@ -871,20 +871,14 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 			return parsed.str();
 		}
 
-		std::string formatPSRSuffix()
-		{
-			std::stringstream parsed;
-
-			parsed << "]]></Value>\n</Data>" << std::endl;
-			return parsed.str();
-		}
+		static constexpr char PSR_SUFFIX[] = "]]></Value>\n</Data>\n";
 
 		template<class T>
 		std::string formatPSRField(const std::string& item, const T& value)
 		{
 			std::stringstream parsed;
 
-			parsed << formatPSRPrefix(item) << value << formatPSRSuffix();
+			parsed << formatPSRPrefix(item) << value << PSR_SUFFIX;
 			return parsed.str();
 		}
 
@@ -973,13 +967,13 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 				{
 					parsed << "Unknown (" << psr.log_state << ")";
 				}
-				parsed << formatPSRSuffix();
-				parsed << formatPSRPrefix("PSR Version") << psr.psr_version_major << "." << psr.psr_version_minor << formatPSRSuffix();
+				parsed << PSR_SUFFIX;
+				parsed << formatPSRPrefix("PSR Version") << psr.psr_version_major << "." << psr.psr_version_minor << PSR_SUFFIX;
 				parsed << formatPSRField("Platform Service Record ID", uuidToString(psr.psrid));
 				parsed << formatPSRPrefix("Unique Platform ID");
 				for (size_t k = 0; k < Intel::MEI_Client::PSR_Client::UPID_PLATFORM_ID_LENGTH; k++)
 					parsed << "0x" << std::setfill('0') << std::setw(2) << std::hex << (unsigned int)psr.upid[k] << std::dec << " ";
-				parsed << formatPSRSuffix();
+				parsed << PSR_SUFFIX;
 				parsed << "</Category>" << std::endl;
 
 				parsed << "<Category name=\"Genesis\">" << std::endl;
@@ -992,7 +986,7 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 				parsed << formatPSRPrefix("OEM Data");
 				for (size_t i = 0; i < Intel::MEI_Client::PSR_Client::PSR_GENESIS_DATA_STORE_INFO_SIZE; i++)
 					parsed << "0x" << std::setfill('0') << std::setw(2) << std::hex << (unsigned int)psr.genesis_info.oem_data_store[i] << std::dec << " ";
-				parsed << formatPSRSuffix();
+				parsed << PSR_SUFFIX;
 				parsed << "</Category>" << std::endl;
 
 				if (psr.psr_version_major >= 2)
@@ -1009,13 +1003,13 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 						{
 							parsed << "Unknown (" << (unsigned int)psr.capabilities[i] << ")";
 						}
-						parsed << formatPSRSuffix();
+						parsed << PSR_SUFFIX;
 					}
 					parsed << "</Category>" << std::endl;
 				}
 
 				parsed << "<Category name=\"Ledger\">" << std::endl;
-				parsed << formatPSRPrefix("S0 Run Time In Seconds") << psr.ledger_info.s0_seconds_counter << formatPSRSuffix();
+				parsed << formatPSRPrefix("S0 Run Time In Seconds") << psr.ledger_info.s0_seconds_counter << PSR_SUFFIX;
 				parsed << formatPSRField("S0 to S5 Transition Count", psr.ledger_info.s0_to_s5_counter);
 				parsed << formatPSRField("S0 to S4 Transition Count", psr.ledger_info.s0_to_s4_counter);
 				parsed << formatPSRField("S0 to S3 Transition Count", psr.ledger_info.s0_to_s3_counter);
@@ -1072,7 +1066,7 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 						{
 							parsed << "Unknown (" << action << ")";
 						}
-						parsed << formatPSRSuffix();
+						parsed << PSR_SUFFIX;
 						parsed << formatPSRPrefix("Source");
 						try
 						{
@@ -1082,36 +1076,37 @@ constexpr size_t array_size(const T (&)[SIZE]) { return SIZE; }
 						{
 							parsed << "Unknown (" << source << ")";
 						}
-						parsed << formatPSRSuffix();
+						parsed << PSR_SUFFIX;
 
 						parsed << "</Category>" << std::endl;
 					}
+					static const std::string TIME_STRING("Time");
 					switch (psr.events_info[i].event_id)
 					{
 					case Intel::MEI_Client::PSR_Client::PSR_EVENT_PRTC_FAILURE:
 						have_timer_fail = TIMER_FAIL::PRTC;
-						parsed << formatPSRField("Time", "Unknown");
+						parsed << formatPSRField(TIME_STRING, "Unknown");
 						break;
 					case Intel::MEI_Client::PSR_Client::PSR_EVENT_RP_INF_FAIL:
 						have_timer_fail = TIMER_FAIL::RP;
-						parsed << formatPSRField("Time", "Unknown");
+						parsed << formatPSRField(TIME_STRING, "Unknown");
 						break;
 					default:
 						switch (have_timer_fail)
 						{
 						case TIMER_FAIL::PRTC:
-							parsed << formatPSRPrefix("Time") << psr.events_info[i].timestamp << " seconds since PRTC Reset event" << formatPSRSuffix();
+							parsed << formatPSRPrefix(TIME_STRING) << psr.events_info[i].timestamp << " seconds since PRTC Reset event" << PSR_SUFFIX;
 							break;
 						case TIMER_FAIL::RP:
-							parsed << formatPSRPrefix("Time") << psr.events_info[i].timestamp << " seconds since Failure event" << formatPSRSuffix();
+							parsed << formatPSRPrefix(TIME_STRING) << psr.events_info[i].timestamp << " seconds since Failure event" << PSR_SUFFIX;
 							break;
 						default:
-							parsed << formatPSRField("Time", timeToString(psr.genesis_info.genesis_date + psr.events_info[i].timestamp));
+							parsed << formatPSRField(TIME_STRING, timeToString(psr.genesis_info.genesis_date + psr.events_info[i].timestamp));
 							break;
 						}
 					}
 					parsed << formatPSRPrefix("Data") << "0x" << std::setfill('0') << std::setw(8) << std::hex <<
-						psr.events_info[i].data << std::dec << formatPSRSuffix();
+						psr.events_info[i].data << std::dec << PSR_SUFFIX;
 					parsed << "</Category>" << std::endl;
 				}
 				parsed << "</Category>" << std::endl;

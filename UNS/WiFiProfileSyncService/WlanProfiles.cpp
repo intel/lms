@@ -158,7 +158,7 @@ namespace wlanps
 		return ret;
 	}
 
-	std::wstring WlanProfiles::xmlRead(const std::wstring &strXML, std::wstring strKey)
+	std::wstring WlanProfiles::xmlRead(const std::wstring &strXML, const std::wstring &strKey)
 	{
 		std::wstring strVal;
 		std::wstring start_tag, end_tag;
@@ -177,7 +177,7 @@ namespace wlanps
 		return strVal;
 	}
 
-	std::wstring WlanProfiles::xmlReadWithNamespace(const std::wstring& strXML, std::wstring strKey)
+	std::wstring WlanProfiles::xmlReadWithNamespace(const std::wstring& strXML, const std::wstring& strKey)
 	{
 		std::wstring strVal;
 		std::wstring start_tag, end_tag;

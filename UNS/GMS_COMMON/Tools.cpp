@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2010-2024 Intel Corporation
+ * Copyright (C) 2010-2026 Intel Corporation
  */
 #include "Tools.h"
 #include <time.h>
@@ -66,7 +66,7 @@ std::string MacAddressToString(unsigned char addr[], unsigned int addrLen)
 * Places directory of given service name in serviceFilePath
 * The path's length is placed in pathLength
 */
-bool GetServiceDirectory(const std::wstring serviceName, std::wstring& serviceFilePath)
+bool GetServiceDirectory(const std::wstring& serviceName, std::wstring& serviceFilePath)
 {
 	bool retVal = false;
 	HKEY hKey;
@@ -123,7 +123,7 @@ bool GetServiceDirectory(const std::wstring serviceName, std::wstring& serviceFi
 	return true;
 }
 
-bool checkFileExist(std::wstring path)
+bool checkFileExist(const std::wstring& path)
 {
 	std::ifstream ifs;
 	ifs.open(path.c_str());

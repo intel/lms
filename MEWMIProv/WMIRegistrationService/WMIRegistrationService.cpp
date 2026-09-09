@@ -1,6 +1,6 @@
 //SPDX-License-Identifier: Apache-2.0
 //
-//Copyright (C) 2021 Intel Corporation
+//Copyright (C) 2021-2026 Intel Corporation
 #include "shlwapi.h"
 #include <sstream>
 #include "EventLog.h"
@@ -142,7 +142,7 @@ BOOL UpdateServiceStatus(
 }
 
 _Check_return_
-DWORD ExecuteMofcomp(_In_ std::wstring param)
+DWORD ExecuteMofcomp(_In_ const std::wstring& param)
 {
     DWORD status = STATUS_SUCCESS;
     SHELLEXECUTEINFO info = { 0 };
@@ -393,7 +393,7 @@ VOID WINAPI ServiceMain(DWORD, LPTSTR*)
     if (StopRequestEvent == NULL)
     {
         Err = GetLastError();
-        DbgPrint(L"Event Creation Failed with Error", Err);
+        DbgPrint(L"Event Creation Failed with Error %lu", Err);
         goto cleanup;
     }
 
@@ -405,7 +405,7 @@ VOID WINAPI ServiceMain(DWORD, LPTSTR*)
         WT_EXECUTEONLYONCE | WT_EXECUTEINPERSISTENTTHREAD))
     {
         Err = GetLastError();
-        DbgPrint(L"RegisterWaitForSingleObject Failed with Error", Err);
+        DbgPrint(L"RegisterWaitForSingleObject Failed with Error %lu", Err);
         goto cleanup;
     }
 
