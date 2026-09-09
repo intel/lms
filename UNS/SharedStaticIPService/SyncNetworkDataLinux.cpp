@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2023 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -386,7 +386,7 @@ struct __netParam {
 	std::vector<std::string> dns;
 };
 
-int getNetParam(std::string m_MacAddress, struct __netParam* param)
+static int getNetParam(const std::string& m_MacAddress, struct __netParam* param)
 {
 	struct nl_cache *link_cache, *addr_cache, *route_cache;
 	struct nl_sock *sock;

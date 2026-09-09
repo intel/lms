@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2010-2023 Intel Corporation
+ * Copyright (C) 2010-2026 Intel Corporation
  */
 #include "SoapHandler.h"
 #include "global.h"
@@ -73,8 +73,9 @@ int SOAP_Handler::parse_message(const std::string &xmlMessage, std::string &Test
 	}
 	TestMessageId = xmlMessage.substr(start, stop - start);
 	UNS_DEBUG(L"SOAP_Server_Handler::read_and_parse_input TestMessageId '%C'\n", TestMessageId.c_str());
-	if (TestMessageId.size() != std::string("iAMTxxxx").size() ||
-		TestMessageId.substr(0, 4) != std::string("iAMT"))
+	static constexpr size_t TESTMESSAGEID_SIZE = sizeof("iAMTxxxx") - 1;
+	static constexpr char IAMT_PREFIX[] = "iAMT";
+	if (TestMessageId.size() != TESTMESSAGEID_SIZE || TestMessageId.compare(0, sizeof(IAMT_PREFIX) - 1, IAMT_PREFIX) != 0)
 	{
 		UNS_DEBUG(L"SOAP_Server_Handler::parse_message: wrong mesIdStartTag '%C'\n", TestMessageId.c_str());
 		return -1;

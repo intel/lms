@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2013-2024 Intel Corporation
+ * Copyright (C) 2013-2026 Intel Corporation
  */
 #ifndef _TOOLS_H
 #define _TOOLS_H
@@ -13,9 +13,9 @@ std::string getDateTime();
 std::string MacAddressToString(unsigned char addr[], unsigned int addrLen);
 
 #ifdef WIN32
-bool GetServiceDirectory(const std::wstring serviceName, std::wstring& serviceFilePath);
+bool GetServiceDirectory(const std::wstring& serviceName, std::wstring& serviceFilePath);
 
-bool checkFileExist(std::wstring path);
+bool checkFileExist(const std::wstring& path);
 
 std::wstring UTF8ToWStr(const std::string& s);
 #endif // WIN32
