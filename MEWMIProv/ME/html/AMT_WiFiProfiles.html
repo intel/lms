@@ -1,0 +1,261 @@
+<HTML>
+<HEAD>
+<TITLE>
+AMT_WiFiProfiles
+</TITLE>
+<META NAME="keywords" CONTENT="AMT_WiFiProfiles class">
+<SCRIPT type="text/javascript">
+function windowTitle()
+{
+    parent.document.title="AMT_WiFiProfiles";
+}
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="white" onload="windowTitle();">
+<!-- ========= START OF TOP NAVBAR ======= -->
+<A NAME="navbar_top"><!-- --></A>
+<A HREF="#skip-navbar_top" title="Skip navigation links"></A>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3" SUMMARY="">
+<TR>
+<TD VALIGN="top" CLASS="NavBarCell3"><FONT SIZE="-2">
+SUMMARY:&nbsp;NESTED&nbsp;|&nbsp;<A HREF="#field_summary">FIELD</A>&nbsp;|&nbsp;<A HREF="#method_summary">METHOD</A></FONT></TD>
+</TR>
+<TR>
+<TD VALIGN="top" CLASS="NavBarCell3"><FONT SIZE="-2">
+DETAIL:&nbsp;<A HREF="#field_detail">FIELD</A>&nbsp;|&nbsp;<A HREF="#method_detail">METHOD</A></FONT></TD>
+</TR>
+</TABLE>
+<A NAME="skip-navbar_top"></A>
+<!-- ========= END OF TOP NAVBAR ========= -->
+<HR>
+
+<!-- ======== START OF CLASS DATA ======== -->
+<H2>
+Class AMT_WiFiProfiles</H2>
+
+<b>Used in features:</b> Intel(R) ME defined Classes
+
+<PRE>
+<A HREF="CIM_ManagedElement.html">CIM_ManagedElement</A>
+   <IMG SRC="inherit.gif" ALT="extended by "><A HREF="CIM_SettingData.html">CIM_SettingData</A>
+      <IMG SRC="inherit.gif" ALT="extended by "><A HREF="AMT_WiFiProfiles.html">AMT_WiFiProfiles</A>
+</PRE>
+
+<HR>
+<DL>
+<DT><PRE>
+class <B>AMT_WiFiProfiles</B><DT> extends <A HREF="CIM_SettingData.html">CIM_SettingData</A>
+</PRE></DT>
+</DL>
+
+<P>
+<b>General Information:</b><br/>This class contains all current WiFi profiles in the AMT database.<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+Version=0.0.1<br/>
+LOCALE=0x409<br/>
+dynamic<br/>
+provider=IntelMEProv<br/><br/>
+</P>
+<HR>
+
+<!-- =========== FIELD SUMMARY =========== -->
+<A NAME="field_summary"><!-- --></A>
+<TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
+<TR BGCOLOR="#CCCCFF" CLASS="TableHeadingColor">
+<TH ALIGN="left" COLSPAN="2"><FONT SIZE="+2">
+<B>Supported Fields Summary</B></FONT></TH>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;string </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#InstanceID">InstanceID</A></B> <IMG SRC="key.gif" ALT="Key "></CODE>
+<BR>
+Within the scope of the instantiating namespace, InstanceID opaquely and uniquely identifies an instance of this class.<br/>
+</TD>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;string </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#ProfileName">ProfileName</A></B></CODE>
+<BR>
+Profile Name<br/>
+</TD>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint8 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#Priority">Priority</A></B></CODE>
+<BR>
+Profile Priority<br/>
+</TD>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;string </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#SSID">SSID</A></B></CODE>
+<BR>
+Service Set Identifier (SSID)<br/>
+</TD>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint16 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#EncryptionMethod">EncryptionMethod</A></B></CODE>
+<BR>
+Encryption method used<br/>
+</TD>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint16 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#AuthenticationMethod">AuthenticationMethod</A></B></CODE>
+<BR>
+Authentication method used<br/>
+</TD>
+</TR>
+</TABLE>
+<br/>
+
+<!-- ========== METHOD SUMMARY =========== -->
+<A NAME="method_summary"><!-- --></A>
+<TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
+<TR BGCOLOR="#FFCCCC" CLASS="TableHeadingColor">
+<TH ALIGN="left" COLSPAN="2"><FONT SIZE="+2">
+<B>Methods Summary</B></FONT></TH>
+</TR>
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_WiFiProfiles.html#Enumerate">Enumerate</A></B>()</CODE>
+<BR>
+Enumerates the instances of this class<br/>
+</TD>
+</TR>
+</TABLE>
+<br/>
+
+<!-- =========== FIELD DETAIL ============ -->
+<A NAME="field_detail"><!-- --></A>
+<TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
+<TR BGCOLOR="#CCCCFF" CLASS="TableHeadingColor">
+<TH ALIGN="left" COLSPAN="1"><FONT SIZE="+2">
+<B>Field Detail</B></FONT></TH>
+</TR>
+</TABLE>
+
+<A NAME="InstanceID"><!-- --></A><H3>
+InstanceID <IMG SRC="key.gif" ALT="Key "></H3>
+<PRE>
+public string <B>InstanceID</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Within the scope of the instantiating namespace, InstanceID opaquely and uniquely identifies an instance of this class.<br/><br/><b>Qualifiers:</b><br>-------------<br>Key<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+<A NAME="ProfileName"><!-- --></A><H3>
+ProfileName</H3>
+<PRE>
+public string <B>ProfileName</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Profile Name
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+<A NAME="Priority"><!-- --></A><H3>
+Priority</H3>
+<PRE>
+public uint8 <B>Priority</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Profile Priority
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+<A NAME="SSID"><!-- --></A><H3>
+SSID</H3>
+<PRE>
+public string <B>SSID</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Service Set Identifier (SSID)
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+<A NAME="EncryptionMethod"><!-- --></A><H3>
+EncryptionMethod</H3>
+<PRE>
+public uint16 <B>EncryptionMethod</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Encryption method used<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={1, 2, 3, 4, 5, 32768}<br/>Values={Other, WEP, TKIP, CCMP 128, None, GCMP 256}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+<A NAME="AuthenticationMethod"><!-- --></A><H3>
+AuthenticationMethod</H3>
+<PRE>
+public uint16 <B>AuthenticationMethod</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Authentication method used<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={1, 2, 3, 4, 5, 6, 7, 32768, 32769}<br/>Values={Other, Open System, Shared Key, WPA PSK, WPA IEEE 802.1x, WPA2 PSK, WPA2 IEEE 802.1x, WPA3 SAE, WPA3 OWE}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+<!-- ========== METHOD DETAIL ============ -->
+<A NAME="method_detail"><!-- --></A>
+<TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
+<TR BGCOLOR="#FFCCCC" CLASS="TableHeadingColor">
+<TH ALIGN="left" COLSPAN="1"><FONT SIZE="+2">
+<B>Method Detail</B></FONT></TH>
+</TR>
+</TABLE>
+
+<A NAME="Enumerate"><!-- --></A>
+<H3>Enumerate</H3>
+<PRE>
+public <B>Enumerate</B>()</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>All users permitted to use method<br/><br/>
+<b>General Information:</b><br/>Enumerates the instances of this class<br/>
+</DD>
+</DL>
+<HR>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3" SUMMARY="">
+<TR>
+<TD VALIGN="top" CLASS="NavBarCell3"><FONT SIZE="-2">
+SUMMARY:&nbsp;NESTED&nbsp;|&nbsp;<A HREF="#field_summary">FIELD</A>&nbsp;|&nbsp;<A HREF="#method_summary">METHOD</A></FONT></TD>
+</TR>
+<TR>
+<TD VALIGN="top" CLASS="NavBarCell3"><FONT SIZE="-2">
+DETAIL:&nbsp;<A HREF="#field_detail">FIELD</A>&nbsp;|&nbsp;<A HREF="#method_detail">METHOD</A></FONT></TD>
+</TR>
+</TABLE>
+<A NAME="skip-navbar_bottom"></A>
+
+</BODY>
+</HTML>

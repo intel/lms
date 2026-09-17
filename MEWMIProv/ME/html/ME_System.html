@@ -62,7 +62,7 @@ class <B>ME_System</B><DT> extends <A HREF="CIM_ComputerSystem.html">CIM_Compute
 
 </PRE>
 <P>
-<b>General Information:</b><br/>A class Representing Intel(R) Manageability Engine (Intel(R) ME) information<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.4<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
+<b>General Information:</b><br/>A class Representing Intel(R) Manageability Engine (Intel(R) ME) information<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.6<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
 
 <HR>
 </P>        
@@ -228,6 +228,33 @@ Represents the status of the chipset CryptoFuse, when disabled, Intel(R) ME will
 </TD>
 </TD>
 </TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;boolean </CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#UniquePlatformIDFeatureSupported">UniquePlatformIDFeatureSupported</A></B></CODE>
+<BR>
+Represents the support status of Unique Platform ID Feature<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;boolean </CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#UniquePlatformIDFeatureOSControlState">UniquePlatformIDFeatureOSControlState</A></B></CODE>
+<BR>
+Represents the OS Control status of Unique Platform ID Feature<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;boolean </CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#UniquePlatformIDFeatureState">UniquePlatformIDFeatureState</A></B></CODE>
+<BR>
+Represents the state of Unique Platform ID Feature<br/>
+</TD>
+</TR>
 </TABLE>
 <br/>
 <!-- ========== METHOD SUMMARY =========== -->
@@ -336,6 +363,51 @@ Enumerates the instances of this class<br/>
 
 
 </TD>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#getUniquePlatformIDFeatureState">getUniquePlatformIDFeatureState</A></B>(state)</CODE>
+<BR>
+Get Intel Unique Platform ID feature State<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#setUniquePlatformIDFeatureState">setUniquePlatformIDFeatureState</A></B>(state)</CODE>
+<BR>
+Set Intel Unique Platform ID feature State<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#getUniquePlatformID">getUniquePlatformID</A></B>(OEMPlatformIDType, OEMPlatformID, CSMEPlatformID)</CODE>
+<BR>
+Get Intel Unique Platform ID<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#getUniquePlatformIDFeatureSupported">getUniquePlatformIDFeatureSupported</A></B>(supported)</CODE>
+<BR>
+Intel Unique Platform ID feature supported on platform<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="ME_System.html#getUniquePlatformIDFeatureOSControlState">getUniquePlatformIDFeatureOSControlState</A></B>(state)</CODE>
+<BR>
+Intel Unique Platform ID feature OS Control State<br/>
+</TD>
+</TR>
 </TABLE>
 <br/>
 
@@ -521,7 +593,8 @@ public uint32 <B>Capabilities</B></PRE>
 <DL>
 <DD>
 
-<b>General Information:</b><br/>Capabilities represents the supported features on this system<br/><br/><b>Qualifiers:</b><br>-------------<br>bitValues={Intel(R) Active Management Technology, NA, NA, Intel(R) Anti-Theft Technology, Intel(R) Upgrade Service, Intel(R) Virtualization Engine, NA, Please Contact Intel For More Details, NA, Intel(R) Integrated Clock Controller, Intel(R) Protected Audio Video Path, NA, NA, NA, IPv6, Keyboard Video Mouse, Please Contact Intel For More Details, NA, Transport Layer Security, Please Contact Intel For More Details, Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Dynamic Application Loader, Intel(R) Small Business Technology}<br/><br/>
+<b>General Information:</b><br/>Capabilities represents the supported features on this system<br/>
+<br/><br/><b>Qualifiers:</b><br>-------------<br>bitValues={Intel(R) Active Management Technology, NA, NA, Intel(R) Anti-Theft Technology, Intel(R) Upgrade Service, Intel(R) Virtualization Engine, NA, Please Contact Intel For More Details, NA, Intel(R) Integrated Clock Controller, Intel(R) Protected Audio Video Path, NA, NA, NA, IPv6, Keyboard Video Mouse, Please Contact Intel For More Details, NA, Transport Layer Security, Please Contact Intel For More Details, Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Dynamic Application Loader, Intel(R) Small Business Technology}<br/><br/>
 <P>
 <DL>
 </DL>
@@ -536,7 +609,8 @@ public uint32 <B>EnabledCapabilities</B></PRE>
 <DL>
 <DD>
 
-<b>General Information:</b><br/>EnabledCapabilities represents the enabled features on this system<br/><br/><b>Qualifiers:</b><br>-------------<br>bitValues={Intel(R) Active Management Technology, NA, NA, Intel(R) Anti-Theft Technology, Intel(R) Upgrade Service, Intel(R) Virtualization Engine, NA, Please Contact Intel For More Details, NA, Intel(R) Integrated Clock Controller, Intel(R) Protected Audio Video Path, NA, NA, NA, IPv6, Keyboard Video Mouse, Please Contact Intel For More Details, NA, Transport Layer Security, Please Contact Intel For More Details, Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Dynamic Application Loader, Intel(R) Small Business Technology}<br/><br/>
+<b>General Information:</b><br/>EnabledCapabilities represents the enabled features on this system<br/>
+<br/><br/><b>Qualifiers:</b><br>-------------<br>bitValues={Intel(R) Active Management Technology, NA, NA, Intel(R) Anti-Theft Technology, Intel(R) Upgrade Service, Intel(R) Virtualization Engine, NA, Please Contact Intel For More Details, NA, Intel(R) Integrated Clock Controller, Intel(R) Protected Audio Video Path, NA, NA, NA, IPv6, Keyboard Video Mouse, Please Contact Intel For More Details, NA, Transport Layer Security, Please Contact Intel For More Details, Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Dynamic Application Loader, Intel(R) Small Business Technology}<br/><br/>
 <P>
 <DL>
 </DL>
@@ -551,7 +625,8 @@ public uint32 <B>PlatformType</B></PRE>
 <DL>
 <DD>
 
-<b>General Information:</b><br/>PlatformType represents the category the system belongs to<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3}<br/>Values={Mobile, Desktop, Server, Workstation}<br/><br/>
+<b>General Information:</b><br/>PlatformType represents the category the system belongs to
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3}<br/>Values={Mobile, Desktop, Server, Workstation}<br/><br/>
 <P>
 <DL>
 </DL>
@@ -566,7 +641,8 @@ public uint32 <B>UserSegmentType</B></PRE>
 <DL>
 <DD>
 
-<b>General Information:</b><br/>UserSegmentType represents the market segment the system belongs to<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1}<br/>Values={Corporate, Consumer}<br/><br/>
+<b>General Information:</b><br/>UserSegmentType represents the market segment the system belongs to
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1}<br/>Values={Corporate, Consumer}<br/><br/>
 <P>
 <DL>
 </DL>
@@ -581,7 +657,8 @@ public uint32 <B>ManageabilityMode</B></PRE>
 <DL>
 <DD>
 
-<b>General Information:</b><br/>ManageabilityMode represents the manageability mode. Every mode supports a different set of capabilities<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3, 4, 5}<br/>Values={None, Unknown, Intel(R) vPro (TM), Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Small Business Technology}<br/><br/>
+<b>General Information:</b><br/>ManageabilityMode represents the manageability mode. Every mode supports a different set of capabilities
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3, 4, 5}<br/>Values={None, Unknown, Intel(R) vPro (TM), Intel(R) Standard Manageability, Intel(R) Level 3 Manageability Upgrade, Intel(R) Small Business Technology}<br/><br/>
 <P>
 <DL>
 </DL>
@@ -603,6 +680,54 @@ public boolean <B>CryptoFuseEnabled</B></PRE>
 </DL>
 <HR>            
 
+
+
+<A NAME="UniquePlatformIDFeatureSupported"><!-- --></A><H3>
+UniquePlatformIDFeatureSupported</H3>
+<PRE>
+public boolean <B>UniquePlatformIDFeatureSupported</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Represents the support status of Unique Platform ID Feature
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={false, true}<br/>Values={NotSupported, Supported}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="UniquePlatformIDFeatureOSControlState"><!-- --></A><H3>
+UniquePlatformIDFeatureOSControlState</H3>
+<PRE>
+public boolean <B>UniquePlatformIDFeatureOSControlState</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Represents the OS Control status of Unique Platform ID Feature
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={false, true}<br/>Values={Disabled, Enabled}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="UniquePlatformIDFeatureState"><!-- --></A><H3>
+UniquePlatformIDFeatureState</H3>
+<PRE>
+public boolean <B>UniquePlatformIDFeatureState</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Represents the state of Unique Platform ID Feature
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={false, true}<br/>Values={Disabled, Enabled}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
 
 <A NAME="method_detail"><!-- --></A>
 <TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
@@ -734,6 +859,91 @@ public uint32 <B>getCapabilities</B>([OUT]string Capabilities[], [OUT]string Ena
 
 <b>Permission Information:</b><br />No permissions defined<br/><br/>
 <b>General Information:</b><br/>Specifies the list of supported features on this system<br/><br/><b>Qualifiers:</b><br>-------------<br>static<br/>implemented<br/><br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>Capabilities</b><DD><b>General Information:</b><br/>An array of strings defining system capabilities. Should match the bitvalues of the system Capabilities<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>EnabledCapabilities</b><DD><b>General Information:</b><br/>An array of strings defining system capabilities. Should match the bitvalues of the system Enabled Capabilities<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getUniquePlatformIDFeatureState"><!-- --></A>
+<H3>getUniquePlatformIDFeatureState</H3>
+<PRE>
+public uint32 <B>getUniquePlatformIDFeatureState</B>([OUT]boolean state)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Get Intel Unique Platform ID feature State<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>state</b><DD><b>General Information:</b><br/>Unique Platform ID feature State<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={false, true}<br/>Values={Disabled, Enabled}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="setUniquePlatformIDFeatureState"><!-- --></A>
+<H3>setUniquePlatformIDFeatureState</H3>
+<PRE>
+public uint32 <B>setUniquePlatformIDFeatureState</B>([IN]boolean state)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>Requires local administrator privileges. Non-admin callers receive WBEM_E_ACCESS_DENIED.<br/><br/>
+<b>General Information:</b><br/>Set Intel Unique Platform ID feature State<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>state</b><DD><b>General Information:</b><br/>Unique Platform ID feature State<br/><br/><b>Qualifiers:</b><br>-------------<br>IN<br/>ValueMap={false, true}<br/>Values={Disabled, Enabled}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getUniquePlatformID"><!-- --></A>
+<H3>getUniquePlatformID</H3>
+<PRE>
+public uint32 <B>getUniquePlatformID</B>([OUT]uint32 OEMPlatformIDType, [OUT]string OEMPlatformID, [OUT]string CSMEPlatformID)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>Requires local administrator privileges. Non-admin callers receive WBEM_E_ACCESS_DENIED.<br/><br/>
+<b>General Information:</b><br/>Get Intel Unique Platform ID<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>OEMPlatformIDType</b><DD><b>General Information:</b><br/>Platform ID Type<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2}<br/>Values={Not Set, Binary, Printable String}<br/><br/><DT><b>OEMPlatformID</b><DD><b>General Information:</b><br/>OEM Platform ID<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>OctetString<br/><br/><DT><b>CSMEPlatformID</b><DD><b>General Information:</b><br/><br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>OctetString<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getUniquePlatformIDFeatureSupported"><!-- --></A>
+<H3>getUniquePlatformIDFeatureSupported</H3>
+<PRE>
+public uint32 <B>getUniquePlatformIDFeatureSupported</B>([OUT]boolean supported)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Intel Unique Platform ID feature supported on platform<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>supported</b><DD><b>General Information:</b><br/>Intel Unique Platform ID feature supported on platform<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={false, true}<br/>Values={NotSupported, Supported}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getUniquePlatformIDFeatureOSControlState"><!-- --></A>
+<H3>getUniquePlatformIDFeatureOSControlState</H3>
+<PRE>
+public uint32 <B>getUniquePlatformIDFeatureOSControlState</B>([OUT]boolean state)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Intel Unique Platform ID feature OS Control State<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>state</b><DD><b>General Information:</b><br/>Unique Platform ID OS Control State<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={false, true}<br/>Values={Disabled, Enabled}<br/><br/></dl><br/>
 </DD>
 </DL>
 <HR>

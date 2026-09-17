@@ -61,7 +61,7 @@ class <B>OOB_Service</B><DT> extends <A HREF="CIM_Service.html">CIM_Service</A><
 
 </PRE>
 <P>
-<b>General Information:</b><br/>A class for handling Intel(R) ME's OOB activation(aka Intel(R) AMT provisioning) and for reporting the OOB configuration<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.4<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
+<b>General Information:</b><br/>A class for handling Intel(R) ME's OOB activation(aka Intel(R) AMT provisioning) and for reporting the OOB configuration<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.5<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
 
 <HR>
 </P>        
@@ -289,6 +289,15 @@ Un-configure the AMT system . . .<br/>
 
 
 </TD>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="OOB_Service.html#getManagementPresenceRemoteSAP">getManagementPresenceRemoteSAP</A></B>(InfoFormat, AccessInfo, Port, CN)</CODE>
+<BR>
+Management Presence Remote Service Access Point (or an MPS) to be accessed by the Intel(R) AMT subsystem from remote.<br/>
+</TD>
+</TR>
 </TABLE>
 <br/>
 
@@ -576,6 +585,23 @@ public uint32 <B>GetLocalAdminCredentials</B>([OUT]string Username, [OUT]string 
 
 <b>Permission Information:</b><br />Permitted realms: Administrators<br/><br/>
 <b>General Information:</b><br/>Get the AMT local Administrator credentials. A local application or a service running as a Windows local administrator, can use this method to retrieve credentials from AMT. This application can use these credentials to authenticate to AMT during WSMAN commands. <br/><br/><b>Qualifiers:</b><br>-------------<br>Amended<br/>Static<br/>Implemented<br/><br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>Username</b><DD><b>General Information:</b><br/>Local administrator username<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>Password</b><DD><b>General Information:</b><br/>Local administrator password<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getManagementPresenceRemoteSAP"><!-- --></A>
+<H3>getManagementPresenceRemoteSAP</H3>
+<PRE>
+public uint32 <B>getManagementPresenceRemoteSAP</B>([OUT]uint16 InfoFormat, [OUT]string AccessInfo, [OUT]uint16 Port, [OUT]string CN)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Management Presence Remote Service Access Point (or an MPS) to be accessed by the Intel(R) AMT subsystem from remote.<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>InfoFormat</b><DD><b>General Information:</b><br/>An enumerated integer that describes the format and interpretation of the AccessInfo property.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={3, 4, 201}<br/>Values={IPv4 Address, IPv6 Address, FQDN}<br/><br/><DT><b>AccessInfo</b><DD><b>General Information:</b><br/>Access or addressing information or a combination of this information for a remote connection. This information can be a host name, network address, or similar information.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>Port</b><DD><b>General Information:</b><br/>The port to be used to establish a tunnel with the MPS.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>CN</b><DD><b>General Information:</b><br/>A common name used when AccessInfo is an IP address.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
 </DD>
 </DL>
 <HR>

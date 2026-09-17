@@ -58,7 +58,7 @@ class <B>AMT_EthernetPortSettings</B><DT> extends <A HREF="CIM_SettingData.html"
 
 </PRE>
 <P>
-<b>General Information:</b><br/>This class contains all Intel(R) AMT specific settings (IP, DHCP) for one network interface in the system.<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.3<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/>InternalOnly=This class is taken from the ME CIM schema <br/><br/>
+<b>General Information:</b><br/>This class contains all Intel(R) AMT specific settings (IP, DHCP) for one network interface in the system.<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.4<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/>InternalOnly=This class is taken from the ME CIM schema <br/><br/>
 
 <HR>
 </P>        
@@ -152,6 +152,87 @@ Primary DNS in a string format . . .<br/>
 <BR>
 Secondary DNS in a string format . . .<br/>
 </TD>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint8[] </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#LinkPolicy">LinkPolicy</A></B></CODE>
+<BR>
+Link policy restrictions for better power consumption.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#LinkPreference">LinkPreference</A></B></CODE>
+<BR>
+Determines whether the link is preferred to be owned by ME or host.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#LinkControl">LinkControl</A></B></CODE>
+<BR>
+Determines whether the link is owned by ME or host.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;boolean </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#SharedStaticIp">SharedStaticIp</A></B></CODE>
+<BR>
+Indicates whether the static host IP is shared with ME.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;boolean </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#IpSyncEnabled">IpSyncEnabled</A></B></CODE>
+<BR>
+Indicates whether the IP synchronization between host and ME is enabled.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#ConsoleTcpMaxRetransmissions">ConsoleTcpMaxRetransmissions</A></B></CODE>
+<BR>
+Indicates the number of retransmissions host TCP SW tries if no ack is accepted.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#WLANLinkProtectionLevel">WLANLinkProtectionLevel</A></B></CODE>
+<BR>
+Defines the level of the link protection feature activation.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#PhysicalConnectionType">PhysicalConnectionType</A></B></CODE>
+<BR>
+Indicates the physical connection type of this network interface.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="left" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32 </CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_EthernetPortSettings.html#PhysicalNicMedium">PhysicalNicMedium</A></B></CODE>
+<BR>
+Indicates which medium is currently used by Intel(R) AMT to communicate with the NIC.<br/>
 </TD>
 </TR>
 </TABLE>
@@ -350,6 +431,147 @@ public string <B>SecondaryDNS</B></PRE>
 </DL>
 <HR>            
 
+
+
+<A NAME="LinkPolicy"><!-- --></A><H3>
+LinkPolicy</H3>
+<PRE>
+public uint8[] <B>LinkPolicy</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Link policy restrictions for better power consumption.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={1, 14, 16, 224}<br/>Values={available on S0 AC, available on Sx AC, available on S0 DC, available on Sx DC}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="LinkPreference"><!-- --></A><H3>
+LinkPreference</H3>
+<PRE>
+public uint32 <B>LinkPreference</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Determines whether the link is preferred to be owned by ME or host.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2}<br/>Values={Not Set, ME, HOST}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="LinkControl"><!-- --></A><H3>
+LinkControl</H3>
+<PRE>
+public uint32 <B>LinkControl</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Determines whether the link is owned by ME or host.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2}<br/>Values={Not Set, ME, HOST}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="SharedStaticIp"><!-- --></A><H3>
+SharedStaticIp</H3>
+<PRE>
+public boolean <B>SharedStaticIp</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Indicates whether the static host IP is shared with ME.
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="IpSyncEnabled"><!-- --></A><H3>
+IpSyncEnabled</H3>
+<PRE>
+public boolean <B>IpSyncEnabled</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Indicates whether the IP synchronization between host and ME is enabled.
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="ConsoleTcpMaxRetransmissions"><!-- --></A><H3>
+ConsoleTcpMaxRetransmissions</H3>
+<PRE>
+public uint32 <B>ConsoleTcpMaxRetransmissions</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Indicates the number of retransmissions host TCP SW tries if no ack is accepted.
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="WLANLinkProtectionLevel"><!-- --></A><H3>
+WLANLinkProtectionLevel</H3>
+<PRE>
+public uint32 <B>WLANLinkProtectionLevel</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Defines the level of the link protection feature activation.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3}<br/>Values={OVERRIDE, NONE, PASSIVE, HIGH}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="PhysicalConnectionType"><!-- --></A><H3>
+PhysicalConnectionType</H3>
+<PRE>
+public uint32 <B>PhysicalConnectionType</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Indicates the physical connection type of this network interface.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1, 2, 3}<br/>Values={Integrated LAN NIC, Discrete LAN NIC, LAN via a Thunderbolt dock, Wireless LAN}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
+
+
+<A NAME="PhysicalNicMedium"><!-- --></A><H3>
+PhysicalNicMedium</H3>
+<PRE>
+public uint32 <B>PhysicalNicMedium</B></PRE>
+
+<DL>
+<DD>
+<b>General Information:</b><br/>Indicates which medium is currently used by Intel(R) AMT to communicate with the NIC.
+<br/><br/><b>Qualifiers:</b><br>-------------<br>ValueMap={0, 1}<br/>Values={SMBUS, PCIe}<br/><br/>
+<P>
+<DL>
+</DL>
+</DL>
+<HR>
 
 <A NAME="method_detail"><!-- --></A>
 <TABLE BORDER="1" WIDTH="100%" CELLPADDING="3" CELLSPACING="0" SUMMARY="">
