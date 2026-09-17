@@ -61,7 +61,7 @@ class <B>AMT_Service</B><DT> extends <A HREF="CIM_Service.html">CIM_Service</A><
 
 </PRE>
 <P>
-<b>General Information:</b><br/>A class providing access to Intel(R) AMT Features configuration, such as KVM and IDE-Redirect<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.1<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
+<b>General Information:</b><br/>A class providing access to Intel(R) AMT Features configuration, such as KVM and IDE-Redirect<br/><br/><b>Qualifiers:</b><br>-------------<br>Version=0.0.2<br/>LOCALE=0x409<br/>dynamic<br/>provider=IntelMEProv<br/><br/>
 
 <HR>
 </P>        
@@ -218,6 +218,87 @@ Enumerates the instances of this class<br/>
 
 
 </TD>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getBootCapabilities">getBootCapabilities</A></B>(IDER, SOL, BIOSReflash, BIOSSetup, BIOSPause, ForcePXEBoot, ForceHardDriveBoot, ForceDiagnosticBoot, ForceCDorDVDBoot, VerbosityScreenBlank, PowerButtonLock, ResetButtonLock, KeyboardLock, SleepButtonLock, UserPasswordBypass, ForcedProgressEvents, VerbosityVerbose, VerbosityQuiet, ConfigurationDataReset, BIOSSecureBoot, SecureErase, ForceWinREBoot, ForceUEFIPBABoot, ForceUEFIHTTPSBoot, AMTSecureBootControl, UEFIWiFiCoExistenceAndProfileShare, PlatformErase)</CODE>
+<BR>
+Obtains AMT boot capabilities<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getEnvironmentDetectionSettingData">getEnvironmentDetectionSettingData</A></B>(DetectionAlgorithm, DetectionStrings, DetectionIPv6LocalPrefixes)</CODE>
+<BR>
+Obtains AMT environment detection settings<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getGeneralSettings">getGeneralSettings</A></B>(NetworkInterfaceEnabled, DigestRealm, IdleWakeTimeout, HostName, DomainName, PingResponseEnabled, WsmanOnlyMode, PreferredAddressFamily, DHCPv6ConfigurationTimeout, SharedFQDN, HostOSFQDN, AMTNetworkEnabled, RmcpPingResponseEnabled, PresenceNotificationInterval, PrivacyLevel, PowerSource, ThunderboltDockEnabled, OemID)</CODE>
+<BR>
+Obtains AMT general settings<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getWiFiPortConfiguration">getWiFiPortConfiguration</A></B>(LastConnectedSsidUnderMeControl, UEFIWiFiProfileShareEnabled, LocalProfileSynchronizationEnabled)</CODE>
+<BR>
+Obtains WiFi Port Configuration<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getWiFiEndpointState">getWiFiEndpointState</A></B>(MACAddress, HealthState, EnabledState)</CODE>
+<BR>
+Obtains WiFi Endpoint State<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getAMTConfiguration">getAMTConfiguration</A></B>(DhcpDNSSuffix, TrustedDNSSuffix, ZeroTouchConfigurationEnabled, ProvisioningMode)</CODE>
+<BR>
+Obtains AMT setup and configuration settings<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getCIRALog">getCIRALog</A></B>(ciraLog)</CODE>
+<BR>
+Retrieve the log with information about current CIRA status and past failures.<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getTimeSynchronizationConfig">getTimeSynchronizationConfig</A></B>(AMTTime, LocalTimeSyncEnabled, TimeSource)</CODE>
+<BR>
+Obtains AMT time synchronization configuration<br/>
+</TD>
+</TR>
+
+<TR BGCOLOR="white" CLASS="TableRowColor">
+<TD ALIGN="right" VALIGN="top" WIDTH="1%"><FONT SIZE="-1">
+<CODE>&nbsp;uint32</CODE></FONT></TD>
+<TD><CODE><B><A HREF="AMT_Service.html#getOptInConfiguration">getOptInConfiguration</A></B>(OptInCodeTimeout, OptInRequired, OptInState, OptInDisplayTimeout)</CODE>
+<BR>
+Obtains AMT opt-in configuration<br/>
+</TD>
+</TR>
 </TABLE>
 <br/>
 
@@ -393,6 +474,159 @@ public uint32 <B>setSpriteLocale</B>([IN]uint8 locale)</PRE>
 
 <b>Permission Information:</b><br />No permissions defined<br/><br/>
 <b>General Information:</b><br/>Allows user to specify Sprite locale<br/><br/><b>Qualifiers:</b><br>-------------<br>static<br/>implemented<br/><br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>locale</b><DD><b>General Information:</b><br/>Sprite locale<br/><br/><b>Qualifiers:</b><br>-------------<br>IN<br/>ValueMap={0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}<br/>Values={English, French, German, Chinese Traditional, Japanese, Russian, Italian, Spanish, Portuguese Brazil, Korean, Chinese Simplified}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getBootCapabilities"><!-- --></A>
+<H3>getBootCapabilities</H3>
+<PRE>
+public uint32 <B>getBootCapabilities</B>([OUT]boolean IDER, [OUT]boolean SOL, [OUT]boolean BIOSReflash, [OUT]boolean BIOSSetup, [OUT]boolean BIOSPause, [OUT]boolean ForcePXEBoot, [OUT]boolean ForceHardDriveBoot, [OUT]boolean ForceDiagnosticBoot, [OUT]boolean ForceCDorDVDBoot, [OUT]boolean VerbosityScreenBlank, [OUT]boolean PowerButtonLock, [OUT]boolean ResetButtonLock, [OUT]boolean KeyboardLock, [OUT]boolean SleepButtonLock, [OUT]boolean UserPasswordBypass, [OUT]boolean ForcedProgressEvents, [OUT]boolean VerbosityVerbose, [OUT]boolean VerbosityQuiet, [OUT]boolean ConfigurationDataReset, [OUT]boolean BIOSSecureBoot, [OUT]boolean SecureErase, [OUT]boolean ForceWinREBoot, [OUT]boolean ForceUEFIPBABoot, [OUT]boolean ForceUEFIHTTPSBoot, [OUT]boolean AMTSecureBootControl, [OUT]boolean UEFIWiFiCoExistenceAndProfileShare, [OUT]uint32 PlatformErase)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT boot capabilities<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>IDER</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'IDE Redirection'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>SOL</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Serial Over Lan'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>BIOSReflash</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'BIOS Reflash'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>BIOSSetup</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'BIOS Setup'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>BIOSPause</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'BIOS Pause'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForcePXEBoot</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Force PXE Boot'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceHardDriveBoot</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Force Hard Drive Boot'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceDiagnosticBoot</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Force Hard Drive Safe Mode Boot'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceCDorDVDBoot</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Force CD or DVD Boot'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>VerbosityScreenBlank</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Verbosity Screen Blank'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PowerButtonLock</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Power Button Lock'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ResetButtonLock</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Reset Button Lock'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>KeyboardLock</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Keyboard Lock'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>SleepButtonLock</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Sleep Button Lock'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>UserPasswordBypass</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'User Password Bypass'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForcedProgressEvents</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Forced Progress Events'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>VerbosityVerbose</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Verbosity/Verbose'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>VerbosityQuiet</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Verbosity/Quiet'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ConfigurationDataReset</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Configuration Data Reset'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>BIOSSecureBoot</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'BIOS Secure Boot'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>SecureErase</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT device supports 'Secure Erase'<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceWinREBoot</b><DD><b>General Information:</b><br/>Supports Intel AMT invoking boot to WinRE<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceUEFIPBABoot</b><DD><b>General Information:</b><br/>Supports booting to an ISV's PBA<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ForceUEFIHTTPSBoot</b><DD><b>General Information:</b><br/>Supports Intel AMT invoking HTTPS boot<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>AMTSecureBootControl</b><DD><b>General Information:</b><br/>Determines whether Intel AMT is privileged by BIOS to disable secure boot for an AMT triggered boot option. If true, the BIOS allows Intel AMT to control the secure boot (i.e., to disable secure boot in recovery from HTTPS under certain conditions).<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>UEFIWiFiCoExistenceAndProfileShare</b><DD><b>General Information:</b><br/>Determines whether UEFI BIOS and Intel AMT WiFi profile share is supported.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PlatformErase</b><DD><b>General Information:</b><br/>Indicates whether the Intel AMT device supports Intel Remote Platform Erase (i.e., whether the OEM's BIOS includes support for the feature), and shows the devices that can be erased.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getEnvironmentDetectionSettingData"><!-- --></A>
+<H3>getEnvironmentDetectionSettingData</H3>
+<PRE>
+public uint32 <B>getEnvironmentDetectionSettingData</B>([OUT]uint16 DetectionAlgorithm, [OUT]string DetectionStrings[], [OUT]string DetectionIPv6LocalPrefixes[])</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT environment detection settings<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>DetectionAlgorithm</b><DD><b>General Information:</b><br/>Specifies which algorithm is used to determine whether the system is in its intranet environment or in the Internet environment.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1}<br/>Values={Local Domains, Remote URLs}<br/><br/><DT><b>DetectionStrings</b><DD><b>General Information:</b><br/>An array of strings used in the environment detection algorithm. If DetectionAlgorithm is 'Local Domains', DetectionStrings contains a set of local domain strings. If DetectionAlgorithm is 'Remote URLs', then DetectionStrings contains a set of remote URLs.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>DetectionIPv6LocalPrefixes</b><DD><b>General Information:</b><br/>Can be used for environment detection in IPv6 networks that do not configure the DNS suffix via DHCP. The format is: "XXXX:XXXX:XXXX:XXXX/Y" where Y is the prefix length, the XXXX:XXXX:XXXX:XXXX part can include zeros compression (e.g. 0:0:0 or ::) formats.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getGeneralSettings"><!-- --></A>
+<H3>getGeneralSettings</H3>
+<PRE>
+public uint32 <B>getGeneralSettings</B>([OUT]boolean NetworkInterfaceEnabled, [OUT]string DigestRealm, [OUT]uint32 IdleWakeTimeout, [OUT]string HostName, [OUT]string DomainName, [OUT]boolean PingResponseEnabled, [OUT]boolean WsmanOnlyMode, [OUT]uint32 PreferredAddressFamily, [OUT]uint16 DHCPv6ConfigurationTimeout, [OUT]boolean SharedFQDN, [OUT]string HostOSFQDN, [OUT]uint32 AMTNetworkEnabled, [OUT]boolean RmcpPingResponseEnabled, [OUT]uint32 PresenceNotificationInterval, [OUT]uint32 PrivacyLevel, [OUT]uint32 PowerSource, [OUT]uint32 ThunderboltDockEnabled, [OUT]uint16 OemID)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT general settings<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>NetworkInterfaceEnabled</b><DD><b>General Information:</b><br/>Indicates whether the network interface is enabled<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>DigestRealm</b><DD><b>General Information:</b><br/>The Intel(R) AMT device Digest Authentication Realm parameter as defined by RFC 2617.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>IdleWakeTimeout</b><DD><b>General Information:</b><br/>Defines the minimum time value, in minutes, that Intel(R) AMT will be powered after waking up from a sleep power state, or after the host enters sleep or off state.This timer value will be reloaded whenever Intel(R) AMT is servicing requests. Note: this setting may not be applicable under some power package definitions.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>HostName</b><DD><b>General Information:</b><br/>Intel(R) AMT host setting.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>DomainName</b><DD><b>General Information:</b><br/>Intel(R) AMT domain name setting.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PingResponseEnabled</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT should respond to ping Echo Request messages.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>WsmanOnlyMode</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT should block network interfaces other than WS-Management.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PreferredAddressFamily</b><DD><b>General Information:</b><br/>Preferred Address Family IPv4/IPv6.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2}<br/>Values={IPv4, IPv6, Reserved}<br/><br/><DT><b>DHCPv6ConfigurationTimeout</b><DD><b>General Information:</b><br/>Defines the Maximum Duration (DHCPv6 MRD for the Solicit Message) in seconds during which the Intel(R) ME FW tries to locate a DHCPv6 server. 0 - means try forever. The default value for this property is 0.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>SharedFQDN</b><DD><b>General Information:</b><br/>Defines Whether the FQDN (HostName.DomainName) is shared with the Host or dedicated to ME. (The default value for this property is shared - TRUE).<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>HostOSFQDN</b><DD><b>General Information:</b><br/>Intel(R) AMT host OS FQDN. This value of host FQDN is needed for the case that FW is set with a dedicated FQDN - this allows the SW to correlate the FW name with the Host name.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>AMTNetworkEnabled</b><DD><b>General Information:</b><br/>When set to Disabled, the AMT OOB network interfaces (LAN and WLAN) are disabled including AMT user initiated applications, Environment Detection and RMCPPing. Since OOB networking is disabled, there will not be an option to enable it back remotely.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2}<br/>Values={Disabled, Enabled, Reserved}<br/><br/><DT><b>RmcpPingResponseEnabled</b><DD><b>General Information:</b><br/>Indicates whether Intel(R) AMT should respond to RMCP ping Echo Request messages.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PresenceNotificationInterval</b><DD><b>General Information:</b><br/>Defines the interval at which the FW will send periodic WS-management events notifications (for the subscribed clients) whenever network settings are changed. Units are minutes. A value of 0 disables periodic events. The default value for this property is 0 (notifications are disabled). The minimal allowed value is 15 minutes.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>PrivacyLevel</b><DD><b>General Information:</b><br/>Defines the Privacy and Security Level setting. Privacy Level defines the values for privacy/security-related parameters by default and upon ME-unconfigure event. The setting can have the following values: Default: SOL enabled = true, IDER enabled = true, KVM enabled = true, Opt-in can be disabled = true, opt-in configurable remotely = true. From Intel ME 8: Also Client Control Mode allowed=true and RCFG enabled=true. Enhanced: SOL enabled = true, IDER enabled = true, KVM enabled = true, Opt-in can be disabled = false, opt-in configurable remotely = true. From Intel ME 8: Also Client Control Mode allowed=true and RCFG enabled=true. Extreme: SOL enabled = false, IDER enabled = false, KVM enabled = false, Opt-in can be disabled = false, opt-in configurable remotely = false. From Intel ME 8: Also Client Control Mode allowed=false and RCFG enabled = false.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2, 3}<br/>Values={Default, Enhanced, Extreme, Reserved}<br/><br/><DT><b>PowerSource</b><DD><b>General Information:</b><br/>The system current power source<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2}<br/>Values={AC, DC, Reserved}<br/><br/><DT><b>ThunderboltDockEnabled</b><DD><b>General Information:</b><br/>When set to Disabled, a management console cannot communicate with Intel AMT via a Thunderbolt dock.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1}<br/>Values={Disabled, Enabled}<br/><br/><DT><b>OemID</b><DD><b>General Information:</b><br/>The OEM's vendor ID as listed in the Peripheral Component Interconnect Special Interest Group (PCI-SIG) list of member companies.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getWiFiPortConfiguration"><!-- --></A>
+<H3>getWiFiPortConfiguration</H3>
+<PRE>
+public uint32 <B>getWiFiPortConfiguration</B>([OUT]string LastConnectedSsidUnderMeControl, [OUT]boolean UEFIWiFiProfileShareEnabled, [OUT]uint32 LocalProfileSynchronizationEnabled)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains WiFi Port Configuration<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>LastConnectedSsidUnderMeControl</b><DD><b>General Information:</b><br/>The SSID of the Wireless network that was last connected in ME Control state.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>UEFIWiFiProfileShareEnabled</b><DD><b>General Information:</b><br/>UEFI/CSME Wi-Fi Profile Sharing state.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>LocalProfileSynchronizationEnabled</b><DD><b>General Information:</b><br/>Local profile synchronization enabled state.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1..2, 3, 4..}<br/>Values={Local synchronization disabled, Vendor Reserved, Unrestricted synchronization, Reserved}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getWiFiEndpointState"><!-- --></A>
+<H3>getWiFiEndpointState</H3>
+<PRE>
+public uint32 <B>getWiFiEndpointState</B>([OUT]string MACAddress, [OUT]uint16 HealthState, [OUT]uint16 EnabledState)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains WiFi Endpoint State<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>MACAddress</b><DD><b>General Information:</b><br/>The principal unicast address used in communication with the LANEndpoint.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>HealthState</b><DD><b>General Information:</b><br/>Indicates the current health of the element.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 5, 10, 15, 20, 25, 30}<br/>Values={Unknown, OK, Degraded/Warning, Minor failure, Major failure, Critical failure, Non-recoverable error}<br/><br/><DT><b>EnabledState</b><DD><b>General Information:</b><br/>Indicates the enabled state of the element.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={2, 3, 6}<br/>Values={Enabled, Disabled, Enabled but Offline}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getAMTConfiguration"><!-- --></A>
+<H3>getAMTConfiguration</H3>
+<PRE>
+public uint32 <B>getAMTConfiguration</B>([OUT]string DhcpDNSSuffix, [OUT]string TrustedDNSSuffix, [OUT]boolean ZeroTouchConfigurationEnabled, [OUT]uint8 ProvisioningMode)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT setup and configuration settings<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>DhcpDNSSuffix</b><DD><b>General Information:</b><br/>The DNS suffix provisioned to Intel AMT from a DHCP server.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>TrustedDNSSuffix</b><DD><b>General Information:</b><br/>The trusted DNS suffix configured in Intel AMT.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ZeroTouchConfigurationEnabled</b><DD><b>General Information:</b><br/>Indicates whether Zero Touch Configuration (ZTC) is enabled.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>ProvisioningMode</b><DD><b>General Information:</b><br/>The provisioning mode of Intel AMT.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={1, 4}<br/>Values={Admin Control Mode, Client Control Mode}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getCIRALog"><!-- --></A>
+<H3>getCIRALog</H3>
+<PRE>
+public uint32 <B>getCIRALog</B>([OUT]string ciraLog)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Retrieve the log with information about current CIRA status and past failures.<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>ciraLog</b><DD><b>General Information:</b><br/><br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>OctetString<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getTimeSynchronizationConfig"><!-- --></A>
+<H3>getTimeSynchronizationConfig</H3>
+<PRE>
+public uint32 <B>getTimeSynchronizationConfig</B>([OUT]uint32 AMTTime, [OUT]uint32 LocalTimeSyncEnabled, [OUT]uint32 TimeSource)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT time synchronization configuration<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>AMTTime</b><DD><b>General Information:</b><br/>The current AMT internal clock value (UTC Unix timestamp).<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>LocalTimeSyncEnabled</b><DD><b>General Information:</b><br/>Indicates whether local time synchronization is enabled.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2}<br/>Values={Enabled (default), Enabled (configured), Disabled}<br/><br/><DT><b>TimeSource</b><DD><b>General Information:</b><br/>Indicates the source used for time synchronization.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1}<br/>Values={RTC, Host}<br/><br/></dl><br/>
+</DD>
+</DL>
+<HR>
+
+
+<A NAME="getOptInConfiguration"><!-- --></A>
+<H3>getOptInConfiguration</H3>
+<PRE>
+public uint32 <B>getOptInConfiguration</B>([OUT]uint32 OptInCodeTimeout, [OUT]uint32 OptInRequired, [OUT]uint8 OptInState, [OUT]uint16 OptInDisplayTimeout)</PRE>
+
+<DL>
+<DD>
+<b>Permission Information:</b><br/>No permissions defined<br/><br/>
+<b>General Information:</b><br/>Obtains AMT opt-in configuration<br/><br/>
+<b>Qualifiers:</b><br>-------------<br>
+static<br/>implemented<br/><br/>
+<br/><br/><b>Parameters:</b><br/>--------------<br/><dl><DT><b>OptInCodeTimeout</b><DD><b>General Information:</b><br/>The timeout in seconds for the opt-in code entered by the user.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/><DT><b>OptInRequired</b><DD><b>General Information:</b><br/>Indicates whether user opt-in is required for KVM/IDER/SOL redirection.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 4294967295}<br/>Values={None, KVM, All}<br/><br/><DT><b>OptInState</b><DD><b>General Information:</b><br/>Indicates the state of OptIn.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/>ValueMap={0, 1, 2, 3, 4}<br/>Values={Not started, Requested, Displayed, Received, In Session}<br/><br/><DT><b>OptInDisplayTimeout</b><DD><b>General Information:</b><br/>The timeout in seconds for displaying the opt-in code on screen.<br/><br/><b>Qualifiers:</b><br>-------------<br>OUT<br/><br/></dl><br/>
 </DD>
 </DL>
 <HR>
