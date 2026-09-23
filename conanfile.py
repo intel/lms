@@ -13,7 +13,7 @@ class LMSConan(ConanFile):
 
     def requirements(self):
         if self.settings.os == "Windows":
-            self.requires("libxml2/2.15.3@mesw/stable")
+            self.requires("libxml2/2.15.4@mesw/stable")
             self.requires("ACE/8.0.6@mesw/stable")
         else:
             if os.environ.get("LOCAL_ACE", None):
