@@ -20,7 +20,7 @@ namespace MEI_Client
 {
 namespace AMTHI_Client
 {
-	static const uint32_t UNICODE_STRING_LEN = 20;
+	static const uint16_t UNICODE_STRING_LEN = 20;
 
 	//Notice: This is an AMT_UNICODE_STRING as defined in the GetCodeVersion command in AMTHI.
 	//		  On other function it may be required to define a dynamic size structure.
@@ -31,7 +31,8 @@ namespace AMTHI_Client
 
 		std::string toString()
 		{
-			return std::string(String, String + Length);
+			uint16_t len = (Length > UNICODE_STRING_LEN) ? UNICODE_STRING_LEN : Length;
+			return std::string(String, String + len);
 		}
 	} AMT_UNICODE_STRING;
 
