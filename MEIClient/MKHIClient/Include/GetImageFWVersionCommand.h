@@ -52,6 +52,10 @@ namespace Intel
 				void parse(std::vector<uint8_t>::const_iterator& itr, const std::vector<uint8_t>::const_iterator &end)
 				{
 					Intel::MEI_Client::parseData(NumOfModules, itr, end);
+					if (NumOfModules > MAXIMUM_IPU_SUPPORTED)
+					{
+						throw MEIClientException("Error: NumOfModules exceeds MAXIMUM_IPU_SUPPORTED");
+					}
 					Intel::MEI_Client::parseArray(ManifestData, NumOfModules, itr, end);
 				}
 			};
