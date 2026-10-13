@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2013-2023 Intel Corporation
+ * Copyright (C) 2013-2026 Intel Corporation
  */
 #include "IPS_KvmSessionUsingPort.h"
 #include "AMT_EthernetPortSettings.h"
@@ -33,6 +33,11 @@ bool IPSKVMSessionUsingPortClient::init()
 		CimTyped::AMT_EthernetPortSettings portSettings(m_client.get());
 		portSettings.Get(kvmSession.Antecedent());
 		std::string instanceId = portSettings.InstanceID();
+		if (instanceId.empty())
+		{
+			WSMAN_ERROR("Error: instanceId is empty in IPSKVMSessionUsingPortClient::Init\n"); \
+				return false;
+		}
 		if(instanceId[instanceId.length()-1] == '0')
 			m_LinkTechnology = 0;
 		else

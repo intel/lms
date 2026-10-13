@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2013-2023 Intel Corporation
+ * Copyright (C) 2013-2026 Intel Corporation
  */
 #include "IPS_IderSessionUsingPort.h"
 #include "AMT_EthernetPortSettings.h"
@@ -32,6 +32,11 @@ bool IPSIderSessionUsingPortClient::init()
 		CimTyped::AMT_EthernetPortSettings portSettings(m_client.get());
 		portSettings.Get(iderSession.Antecedent());
 		std::string instanceId = portSettings.InstanceID();
+		if (instanceId.empty())
+		{
+			WSMAN_ERROR("Error: instanceId is empty in IPSIderSessionUsingPortClient::Init\n"); \
+			return false;
+		}
 		if(instanceId[instanceId.length()-1] == '0')
 			m_LinkTechnology = 0;
 		else
