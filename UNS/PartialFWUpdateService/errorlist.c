@@ -280,7 +280,7 @@ unsigned int gErrorListSize = ARRAY_SIZE(gErrorList);
 
 const char* GetErrorString(uint32_t errorCode)
 {
-    if (errorCode > gErrorListSize ||
+    if (errorCode >= gErrorListSize ||
         gErrorList[errorCode] == NULL)
     {
         return gErrorList[INTERNAL_ERROR];
