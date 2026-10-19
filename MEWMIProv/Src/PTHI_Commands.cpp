@@ -278,9 +278,8 @@ HRESULT getApplicationDetails(std::string& userNameStr, std::string& domainNameS
 		return hr;
 	}
 
-	std::vector<TOKEN_USER> user_vec;
-	user_vec.reserve(dwBytesReturned);
-	TOKEN_USER *user = user_vec.data();
+	std::vector<uint8_t> user_vec(dwBytesReturned);
+	TOKEN_USER* user = reinterpret_cast<TOKEN_USER*>(user_vec.data());
 
 	bRes = ::GetTokenInformation(hThreadTok, TokenUser,
 		user, dwBytesReturned, &dwBytesReturned);
@@ -294,7 +293,7 @@ HRESULT getApplicationDetails(std::string& userNameStr, std::string& domainNameS
 	}
 
 	//first call to get the buffer suzes
-	bRes = ::LookupAccountSid(NULL, user->User.Sid, NULL, (LPDWORD)&userNameSize, NULL, (LPDWORD)&domainNameSize, &eUse);
+	bRes = ::LookupAccountSidA(NULL, user->User.Sid, NULL, (LPDWORD)&userNameSize, NULL, (LPDWORD)&domainNameSize, &eUse);
 	if (!bRes)
 	{
 		DWORD err = GetLastError();
@@ -319,20 +318,32 @@ HRESULT getApplicationDetails(std::string& userNameStr, std::string& domainNameS
 		return hr;
 	}
 
-        domainName = (char *)GlobalAlloc(GMEM_FIXED, domainNameSize);
+	domainName = (char *)GlobalAlloc(GMEM_FIXED, domainNameSize);
 
-    // Check GetLastError for GlobalAlloc error condition.
-    if (domainName == NULL) {
+	// Check GetLastError for GlobalAlloc error condition.
+	if (domainName == NULL) {
 		UNS_ERROR("GlobalAlloc failed\n");
 		hr = S_FALSE;//STATUS_SECURITY_NOT_CORRECT;
 		GlobalFree( userName );
 		CloseHandle(hThreadTok);
 		CoRevertToSelf () ;
 		return hr;
+	}
 
-    }
 	//second call to get the userName and domain
 	bRes = ::LookupAccountSidA(NULL, user->User.Sid, userName, (LPDWORD)&userNameSize, domainName, (LPDWORD)&domainNameSize, &eUse);
+	if (!bRes)
+	{
+		DWORD err = GetLastError();
+		UNS_ERROR("LookupAccountSidA second call failed (0x%x)\n", err);
+		hr = S_FALSE;
+		GlobalFree(userName);
+		GlobalFree(domainName);
+		CloseHandle(hThreadTok);
+		CoRevertToSelf();
+		return hr;
+	}
+
 	userNameStr.assign(userName);
 	domainNameStr.assign(domainName);
 
