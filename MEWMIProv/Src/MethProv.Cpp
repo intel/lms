@@ -88,7 +88,7 @@ STDMETHODIMP CMethodPro::QueryInterface(REFIID riid, PPVOID ppv)
 
 STDMETHODIMP_(ULONG) CMethodPro::AddRef(void)
 {
-    return ++m_cRef;
+    return InterlockedIncrement((long*)&m_cRef);
 }
 
 STDMETHODIMP_(ULONG) CMethodPro::Release(void)
