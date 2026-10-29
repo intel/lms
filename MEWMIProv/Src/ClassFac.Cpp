@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2020 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -83,7 +83,7 @@ STDMETHODIMP CProvFactory::QueryInterface(REFIID riid
 
 STDMETHODIMP_(ULONG) CProvFactory::AddRef(void)
 {
-    return ++m_cRef;
+    return InterlockedIncrement((long*)&m_cRef);
 }
 
 STDMETHODIMP_(ULONG) CProvFactory::Release(void)
