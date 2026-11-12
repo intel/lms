@@ -48,6 +48,31 @@ const int local_socket_domain = AF_LOCAL;
 
 #define FQDN_MAX_SIZE 256
 
+// Validates an FQDN before it is written to the hosts file.
+// inputFqdn     - FQDN as received from the firmware.
+// hostsFileFqdn - FQDN to be written (punycode on Linux, same as inputFqdn on Windows).
+// inputFqdn is checked for embedded NUL because IDN conversion stops at the first
+// NUL, so hostsFileFqdn alone may look valid even when the input is not.
+// An empty hostsFileFqdn is valid and means "remove the LMS-generated entry".
+// Otherwise it is written as a single token, so it must not contain characters
+// that could break the line or start a comment.
+static bool isValidHostsFileFqdn(const std::string &inputFqdn, const std::string &hostsFileFqdn)
+{
+	if (inputFqdn.find('\0') != std::string::npos)
+		return false;
+	if (hostsFileFqdn.empty())
+		return true;
+	if (hostsFileFqdn.size() > FQDN_MAX_SIZE)
+		return false;
+	for (unsigned char c : hostsFileFqdn) {
+		// Reject control chars (incl. CR/LF), space, DEL and '#' to prevent
+		// affecting other hosts-file entries.
+		if (c <= 0x20 || c == 0x7F || c == '#')
+			return false;
+	}
+	return true;
+}
+
 const LMEProtocolVersionMessage Protocol::MIN_PROT_VERSION(1, 0);
 const LMEProtocolVersionMessage Protocol::MAX_PROT_VERSION(1, 0);
 
@@ -2271,6 +2296,11 @@ int Protocol::_handleFQDNChange(const std::string &fqdn)
 	free(fqdn_puny);
 #endif	// WIN32
 
+	if (!isValidHostsFileFqdn(fqdn, real_fqdn)) {
+		UNS_ERROR(L"Rejecting invalid FQDN for hosts file\n");
+		return -1;
+	}
+
 	inFileName += dir;
 	inFileName += hostFile;
 
@@ -2337,8 +2367,8 @@ int Protocol::_handleFQDNChange(const std::string &fqdn)
 	}
 
 	// Add the specified FQDN to the end of the tmp file
-	if (fqdn.size() != 0) {
-		tmp << "127.0.0.1       " << fqdn << " " << sig << std::endl;
+	if (real_fqdn.size() != 0) {
+		tmp << "127.0.0.1       " << real_fqdn << " " << sig << std::endl;
 	}
 
 	ifp.close();
