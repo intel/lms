@@ -164,7 +164,7 @@ namespace {
 	//
 	//*************************************************************
 
-	bool RegDelnodeRecurse(HKEY hKeyRoot, LPTSTR lpSubKey)
+	bool RegDelnodeRecurse(HKEY hKeyRoot, LPTSTR lpSubKey, size_t cchSubKey)
 	{
 		LPTSTR lpEnd;
 		LONG lResult;
@@ -196,14 +196,19 @@ namespace {
 
 			// Check for an ending slash and add one if it is missing.
 
-			auto lpSubKeyLen = lstrlen(lpSubKey);
+			size_t lpSubKeyLen = 0;
+			if (FAILED(StringCchLength(lpSubKey, cchSubKey, &lpSubKeyLen)) || lpSubKeyLen == 0)
+			{
+				RegCloseKey(hKey);
+				return false;
+			}
 
 			lpEnd = lpSubKey + lpSubKeyLen;
 
 			if (*(lpEnd - 1) != TEXT('\\'))
 			{
 
-				if (lpSubKeyLen == ((2 * MAX_PATH) - 1))
+				if (lpSubKeyLen >= cchSubKey - 1)
 				{
 					RegCloseKey(hKey);
 					return false;
@@ -225,12 +230,12 @@ namespace {
 			{
 				do {
 
-					if (StringCchCopy(lpEnd, MAX_PATH * 2 - lpSubKeyLen, szName) != S_OK)
+					if (StringCchCopy(lpEnd, cchSubKey - lpSubKeyLen, szName) != S_OK)
 					{
 						break;
 					}
 
-					if (!RegDelnodeRecurse(hKeyRoot, lpSubKey)) {
+					if (!RegDelnodeRecurse(hKeyRoot, lpSubKey, cchSubKey)) {
 						break;
 					}
 
@@ -277,13 +282,13 @@ namespace {
 
 bool RegistryStorage::RegDelnode(const LmsRegStr &lpSubKey)
 {
-    TCHAR szDelKey[MAX_PATH];
+	TCHAR szDelKey[MAX_PATH * 2];
 
-	if (FAILED(StringCchCopy(szDelKey, MAX_PATH, lpSubKey.c_str())))
+	if (FAILED(StringCchCopy(szDelKey, _countof(szDelKey), lpSubKey.c_str())))
 	{
-		return FALSE;
+		return false;
 	}
-    return RegDelnodeRecurse(HKEY_LOCAL_MACHINE, szDelKey);
+	return RegDelnodeRecurse(HKEY_LOCAL_MACHINE, szDelKey, _countof(szDelKey));
 
 }
 
