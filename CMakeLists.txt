@@ -7,7 +7,6 @@ set(LICENSE Apache)
 
 option (BUILD_TESTS "Build tests" NO)
 option (IGNORE_DLL_SIGNATURES "Skip Windows DLL signatures check" NO)
-option (BUILD_USE_CONAN "Use Conan for dependencies download" NO)
 if (UNIX)
   option (NETWORK_NM "Use NetworkManager in network manipulations" YES)
   option (NETWORK_CN "Use Connman in network manipulations" NO)
@@ -87,19 +86,6 @@ endif (UNIX)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_BINARY_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
-
-if(BUILD_USE_CONAN)
-  include(conan)
-  conan_cmake_autodetect(settings)
-  # conan.cmake failed to detect MT, force-replace it
-  string(REPLACE "compiler.runtime=MD" "compiler.runtime=MT" flags "${settings}")
-  if(BUILD_TESTS)
-    set(BUILD_TESTS_OPTION True)
-  else()
-    set(BUILD_TESTS_OPTION False)
-  endif()
-  conan_cmake_install(PATH_OR_REFERENCE ${CMAKE_CURRENT_SOURCE_DIR} SETTINGS ${flags} OPTIONS build_tests=${BUILD_TESTS_OPTION})
-endif()
 
 find_package(ACE REQUIRED)
 
