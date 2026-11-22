@@ -4,7 +4,8 @@
 # 2.6 minimum because of CMP0005 (escaping defines)
 # 2.8.12 minimum because CMake 3.19.7 says so
 # 3.12 for new find python commands
-cmake_minimum_required(VERSION 3.12)
+# 3.15 to solve CMP0091 and AddProject
+cmake_minimum_required(VERSION 3.15)
 
 
 PROJECT(openwsman)
