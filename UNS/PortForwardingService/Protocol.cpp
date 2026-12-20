@@ -516,28 +516,23 @@ SOCKET Protocol::_createSocket(const addrinfo *caddr, SOCKET_STATUS &status)
 	return s;
 }
 
-vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int port,
-					     bool isLocal, SOCKET_STATUS &status)
+vector<SOCKET> Protocol::_createServerSocket(unsigned int port, bool isLocal, SOCKET_STATUS &status)
 {
 	status = SOCKET_STATUS::NOT_CREATED;
 	vector<SOCKET> vs;
 	bool error = false;
 	addrinfo *result = NULL, *resultCopy = NULL, hints;
 	memset(&hints, 0, sizeof(hints));
-	hints.ai_family = family;
+	hints.ai_family = AF_UNSPEC;
 	hints.ai_socktype = SOCK_STREAM;
 	hints.ai_protocol = IPPROTO_TCP;
-	hints.ai_flags = isLocal ? AI_PASSIVE : (AI_NUMERICHOST | AI_PASSIVE);
-#ifndef WIN32
-	hints.ai_flags |= AI_ADDRCONFIG;
-#endif // !WIN32
-	const char *node = isLocal ? "localhost" : NULL;
+	hints.ai_flags = isLocal ? 0 : AI_PASSIVE;
 
 	std::stringstream ss;
 	ss << port;
 
 	// Resolve the local address and port to be used by the server
-	int e = getaddrinfo(node, ss.str().c_str(), &hints, &result);
+	int e = getaddrinfo(NULL, ss.str().c_str(), &hints, &result);
 	if (e != 0) {
 		if (result)
 			freeaddrinfo(result);
@@ -550,12 +545,27 @@ vector<SOCKET> Protocol::_createServerSocket(unsigned int family, unsigned int p
 		SOCKET s = _createSocket(resultCopy, status);
 		if (s == INVALID_SOCKET)
 		{
+#ifndef WIN32 // On Linux getaddrinfo may be too agressive with IPv6, ignore the bad addresses
+			if (resultCopy->ai_family == AF_INET6)
+			{
+				UNS_DEBUG(L"Failed to create a server socket for addr=%C\n", addr2str(*(sockaddr_storage*)resultCopy->ai_addr).c_str());
+				continue;
+			}
+#endif // !WIN32
 			UNS_ERROR(L"Failed to create a server socket for addr=%C\n", addr2str(* (sockaddr_storage*)resultCopy->ai_addr).c_str());
 			error = true;
 			break;
 		}
 		if (::bind(s, resultCopy->ai_addr, (int)resultCopy->ai_addrlen) == SOCKET_ERROR)
 		{
+#ifndef WIN32 // On Linux getaddrinfo may be too agressive with IPv6, ignore the bad addresses
+			if (resultCopy->ai_family == AF_INET6 && errno == EADDRNOTAVAIL)
+			{
+				UNS_DEBUG(L"Error %d in binding server socket.\n", WSAGetLastError());
+				_closeSocket(s);
+				continue;
+			}
+#endif // !WIN32
 			UNS_ERROR(L"Error %d in binding server socket.\n", WSAGetLastError());
 			_closeSocket(s);
 			status = SOCKET_STATUS::NOT_BINDED;
@@ -1419,8 +1429,7 @@ void Protocol::_LmeReceive(void *buffer, unsigned int len, int *status)
 								if (serverSockets.size() == 0) {
 									SOCKET_STATUS socketStatus;
 
-									serverSockets = _createServerSocket(AF_UNSPEC, tcpForwardRequestMessage->Port,
-										local_cb, socketStatus);
+									serverSockets = _createServerSocket(tcpForwardRequestMessage->Port, local_cb, socketStatus);
 
 									if ((serverSockets.size() == 0) || (socketStatus != Protocol::SOCKET_STATUS::ACTIVE)) {
 										// Log in Event Log
