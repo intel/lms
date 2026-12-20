@@ -96,8 +96,7 @@ private:
 	static int _closeSocket(SOCKET s);
 	SOCKET _createSocket(const addrinfo *addr, SOCKET_STATUS &status);
 	bool _setSockOptions(const addrinfo &addr,SOCKET s, SOCKET_STATUS &status);
-	std::vector<SOCKET> _createServerSocket(unsigned int family, unsigned int port,
-						bool isLocal, SOCKET_STATUS &status);
+	std::vector<SOCKET> _createServerSocket(unsigned int port, bool isLocal, SOCKET_STATUS &status);
 	bool _acceptConnection(SOCKET s, unsigned int port);
 	bool _setNonBlocking(SOCKET s, bool enable);
 	int _rxFromSocket(SOCKET s);
