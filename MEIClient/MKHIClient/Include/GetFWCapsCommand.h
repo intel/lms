@@ -40,7 +40,7 @@ namespace Intel
 					uint32_t Reserved3:1; //Intel Remote Wake Tech //N/A since 8.0
 					uint32_t Reserved4:1; //Quiet System Technology //N/A since 8.0
 					uint32_t PSR:1; //Platform Service Record (was: Anti-Theft)
-					uint32_t SoftCreek:1; //Intel Capability Licensing Service (aka CLS)
+					uint32_t SoftCreek:1; //Intel Capability Licensing Service (aka CLS) //N/A since 16.0, bit mistakenly reused by later FW
 					uint32_t Reserved7:1; //Virtualization Engine //N/A since 9.0
 					uint32_t Reserved8:1; //N/A since 9.5
 					uint32_t Reserved9:1; //N/A since 9.5
