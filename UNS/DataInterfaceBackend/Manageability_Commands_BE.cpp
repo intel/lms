@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Copyright (C) 2009-2024 Intel Corporation
+ * Copyright (C) 2009-2026 Intel Corporation
  */
 /*++
 
@@ -92,6 +92,20 @@ namespace Intel {
 				return NOT_PRESENT;
 		}
 
+		// iCLS (SoftCreek) is not supported after ME15 (TGL); later FW mistakenly reuses its capability bit
+		static bool IsICLSSupported()
+		{
+			try
+			{
+				Intel::MEI_Client::MKHI_Client::GetFWVersionCommand getFWVersionCommand;
+				return getFWVersionCommand.getResponse().FTMajor <= 15;
+			}
+			CATCH_MKHIErrorException(L"GetFWVersionCommand")
+			CATCH_MEIClientException(L"GetFWVersionCommand")
+			CATCH_exception(L"GetFWVersionCommand")
+			return false;
+		}
+
 
 		Manageability_Commands_BE::Manageability_Commands_BE(unsigned int port) : Common_BE(port)
 		{
@@ -130,7 +144,10 @@ namespace Intel {
 					pState = NOT_PRESENT; // FeatureStateLogic(CapabilityData.Fields.Tdt, StateData.Fields.Tdt, AvailData.Fields.Tdt);
 					break;
 				case SOFTCREEK:
-					pState = FeatureStateLogic(CapabilityData.Fields.SoftCreek, StateData.Fields.SoftCreek, AvailData.Fields.SoftCreek);
+					if (IsICLSSupported())
+						pState = FeatureStateLogic(CapabilityData.Fields.SoftCreek, StateData.Fields.SoftCreek, AvailData.Fields.SoftCreek);
+					else
+						pState = NOT_PRESENT; // For projects where iCLS is not supported (ADL and on) set NOT_PRESENT, as this bit was reused mistakenly by later FW
 					break;
 				case VE:
 					pState = NOT_PRESENT; // FeatureStateLogic(CapabilityData.Fields.Ve, StateData.Fields.Ve, AvailData.Fields.Ve);

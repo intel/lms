@@ -15,6 +15,7 @@
 #include "ErrorCodes.h"
 #include "StatusCodeDefinitions.h"
 #include "WMIHelper.h"
+#include "GetFWVersionCommand.h"
 
 HRESULT ME_System_WMI_Provider::DispatchMethods(
 	const BSTR strMethodName,
@@ -653,6 +654,25 @@ HRESULT ME_System_WMI_Provider::GetMESystem(std::wstring& fwversion, bool& Crypt
 	return hr;
 }
 
+// iCLS (SoftCreek) is not supported after ME15 (TGL); later FW mistakenly reuses its capability bit
+static bool IsICLSSupported()
+{
+	try
+	{
+		Intel::MEI_Client::MKHI_Client::GetFWVersionCommand command;
+		return command.getResponse().FTMajor <= 15;
+	}
+	catch (Intel::MEI_Client::MEIClientException& e)
+	{
+		UNS_ERROR("GetFWVersionCommand failed %C\n", e.what());
+	}
+	catch (std::exception& e)
+	{
+		UNS_ERROR("Exception in GetFWVersionCommand %C\n", e.what());
+	}
+	return false;
+}
+
 UINT32 ME_System_WMI_Provider::GetCapabilities_int(Intel::MEI_Client::MKHI_Client::MEFWCAPS_SKU_MKHI CapabilityData,
 											   Intel::MEI_Client::MKHI_Client::MKHI_PLATFORM_TYPE Platform)
 {
@@ -673,7 +693,10 @@ UINT32 ME_System_WMI_Provider::GetCapabilities_int(Intel::MEI_Client::MKHI_Clien
 	capabilities.Data = 0;
 	capabilities.Fields.Amt = amt;
 	capabilities.Fields.Tdt = 0; // was CapabilityData.Fields.Tdt;
-	capabilities.Fields.SoftCreek = CapabilityData.Fields.SoftCreek;
+	if (IsICLSSupported())
+		capabilities.Fields.SoftCreek = CapabilityData.Fields.SoftCreek;
+	else
+		capabilities.Fields.SoftCreek = 0; // For projects where iCLS is not supported (ADL and on) set 0, as this bit was reused mistakenly by later FW
 	capabilities.Fields.Ve = 0; // was CapabilityData.Fields.Ve;
 	capabilities.Fields.Nand = 0; // bit 9 is not used anymore for NAND since 9.0 project
 	capabilities.Fields.IccOverClockin = 0; // was  CapabilityData.Fields.IccOverClockin;
