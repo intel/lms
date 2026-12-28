@@ -45,6 +45,21 @@
 
 HMODULE ghModule;
 
+// libxml2 must free its per-thread state from a DllMain. A shared libxml2 does
+// that in its own DllMain. A static libxml2 built with LIBXML_STATIC_FOR_DLL (the
+// WMI provider build) needs this DLL to forward its detach notifications to
+// xmlDllMain (libxml/threads.h). A static libxml2 built without it frees that
+// state from a thread-pool callback that can outlive this DLL, so reject it.
+#if defined(LIBXML_STATIC) && !defined(LIBXML_STATIC_FOR_DLL)
+#error "MEProv needs a shared libxml2 or a static libxml2 built with LIBXML_STATIC_FOR_DLL"
+#endif
+#ifdef LIBXML_STATIC_FOR_DLL
+extern "C" int xmlDllMain(void *hinstDLL, unsigned long fdwReason, void *lpvReserved);
+#define LIBXML2_DETACH(hinst, reason, reserved) xmlDllMain((hinst), (reason), (reserved))
+#else
+#define LIBXML2_DETACH(hinst, reason, reserved) ((void)0)
+#endif
+
 // TODO, GuidGen should be used to generate a unique number for any 
 // providers that are going to be used for anything more extensive 
 // than just testing.
@@ -74,10 +89,15 @@ BOOL WINAPI DllMain(HINSTANCE hInstance,  ULONG ulReason, LPVOID lpvReserved)
 {
     if (DLL_PROCESS_DETACH==ulReason)
     {
+        // On process exit (lpvReserved != NULL) the OS reclaims the memory.
+        if (NULL==lpvReserved)
+            LIBXML2_DETACH(hInstance, ulReason, lpvReserved);
         return TRUE;
     }
     else
     {
+        if (DLL_THREAD_DETACH==ulReason)
+            LIBXML2_DETACH(hInstance, ulReason, lpvReserved);
         if (DLL_PROCESS_ATTACH!=ulReason)
             return TRUE;
     }

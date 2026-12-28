@@ -22,6 +22,8 @@ the Intel Management Engine Interface (MEI).
 2. Configure LIBXML2_LIBRARY environmental variable with compiled library full path.
 3. Configure LIBXML2_INCLUDE_DIR environmental variable with full path to libxml2 include directory.
 
+Note: Use a shared (DLL) libxml2, or a static libxml2 built with LIBXML_STATIC_FOR_DLL for the WMIProvider build and without LIBXML_STATIC_FOR_DLL defined for the LMS build.
+
 ### Linux
 
 #### ACE
