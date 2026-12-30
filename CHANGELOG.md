@@ -1,3 +1,41 @@
+## [2652.0.0.0]
+
+### Fixed
+ - MEWMIProv: consolidate InstanceID parsing
+ - AMT_COM_Interface: reject big KVM displays number
+ - WsmanClient: check number of displays for kvm
+ - fix spelling
+ - PortForwardingService: deinit on remote check failure
+ - WiFiProfileSyncService: reject long keyMaterial
+ - WsmanClient: cleanup kvm headers
+ - micro-optimize flows
+ - MEWMIProvider: update html documentation
+ - PartialFWUpdateService: Off-by-one out-of-bounds array read in GetErrorString
+ - MEIClient: check response size against available buffer
+ - MEIClient: limit copy size in AMT_UNICODE_STRING
+ - WsmanClient: account for empty instanceId
+ - LMS: MEWMIProv: check LookupAccountSidA return value
+ - WMIProvider: fix capabilities description
+ - GMS_COMMON: fix RegDelnode stack overflow
+ - WMIProv: addref atomically
+ - PortForwardingService: validate hosts file FQDN
+ - CIM_Framework: openwsman: bump CMake version to 3.15
+ - CIM_Framework: openwsman: accomodate mixed case libxml2 package
+ - PortForwardingService: fix address selection
+ - report iCLS as not present after ME15
+
+### Changed
+ - conan: update ACE to 8.0.8
+ - conan: use libxml 2.15.4
+ - use Conan 2.0
+ - MEWMIProv: Free libxml2 state in DllMain
+
+### Added
+ - AMT_COM_Interface: add SkuMgrQualifiedBrandEntitlementString
+ - DataInterfaceBackend: add SkuMgrQualifiedBrandEntitlementString
+ - MEIClient: add GetPBIInformationCommand
+ - PortForwardingService: listen on localhost for local connections
+
 ## [2625.0.0.0]
 
 ### Fixed
